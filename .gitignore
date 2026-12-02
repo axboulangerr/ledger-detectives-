@@ -235,3 +235,7 @@ competition/starting_kit/sample_submission_*.csv
 viewer/viewer-local.html
 # internal document (file paths, annotator details)
 docs/internal/
+# site MLOps : dépendances du front, registre local des modèles, export de dev (régénéré par `npm run data`)
+web/node_modules/
+web/public/data/
+models/
