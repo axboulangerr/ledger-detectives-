@@ -26,6 +26,7 @@ from ..evaluation.scoring import official_score
 from ..paths import MODELS
 from .phase1 import build_direction_model
 from .phase2 import build_stance_model
+from .phase3 import ActorSpanTagger
 
 MODELS_DIR = MODELS
 CV_FOLDS = 5
@@ -40,6 +41,8 @@ PARAM_SPECS = {
     "with_capitalized": {"type": "bool", "default": True, "label": "Ajouter les mots capitalisés"},
     "min_length": {"type": "int", "min": 2, "max": 20, "default": 4, "label": "Longueur minimale d'un acteur"},
     "with_text": {"type": "bool", "default": True, "label": "Ajouter les mots du passage (TF-IDF)"},
+    "threshold": {"type": "float", "min": 0.0, "max": 1.0, "default": 0.7, "label": "Seuil de probabilité d'un span"},
+    "max_spans": {"type": "int", "min": 1, "max": 10, "default": 3, "label": "Nombre maximal de spans par texte"},
 }
 
 KINDS = {
@@ -70,6 +73,12 @@ KINDS = {
                   "params": ("ngram_max", "C", "context", "balanced"), "note": "Marge maximale, sans probabilités."},
     "majority": {"tasks": ("phase1", "phase2"), "title": "Classe majoritaire",
                  "params": (), "note": "Plancher de référence : prédit toujours la classe la plus fréquente."},
+    "actor_spans": {"tasks": ("phase3",), "title": "Candidats syntaxiques + classement",
+                    "params": ("C", "threshold", "max_spans"), "defaults": {"C": 0.3},
+                    "note": "Propose des phrases, propositions et groupes nominaux (analyse spaCy), les note selon "
+                            "leur type, leur position (le passage annoté est souvent le bloc le plus court), leur "
+                            "syntaxe et leurs mots, puis garde les plus probables. Meilleure approche mesurée pour "
+                            "la phase 3. Demande spaCy et son modèle français."},
     "capitalized": {"tasks": ("phase3",), "title": "Mots capitalisés",
                     "params": (), "note": "La baseline officielle : chaque suite de mots à majuscule initiale."},
     "gazetteer": {"tasks": ("phase3",), "title": "Lexique d'acteurs",
@@ -197,6 +206,8 @@ class SpanTagger:
 
 
 def build(task: Task, kind: str, params: dict):
+    if kind == "actor_spans":
+        return ActorSpanTagger(C=params["C"], threshold=params["threshold"], max_spans=params["max_spans"])
     return SpanTagger(task, kind, params) if task.is_spans else Classifier(task, kind, params)
 
 
@@ -219,9 +230,10 @@ def evaluate(task: Task, kind: str, params: dict, rows: list[dict]) -> tuple[dic
     if not train:
         raise ValueError(f"Aucune ligne d'entraînement pour {task.key}")
     if dev:
+        # score : modèle appris sur le train seul, noté sur le dev ; modèle final : appris sur train + dev
         preds = build(task, kind, params).fit(train).predict(dev)
         scores, evaluated = _score(task, dev, preds), dev
-        meta = {"set": "dev", "label": f"jeu dev ({len(dev)} lignes)"}
+        meta = {"set": "dev", "label": f"jeu dev ({len(dev)} lignes), modèle final appris sur train + dev"}
     else:
         preds = [None] * len(train)
         labels = [label_of(task, r) for r in train]
@@ -239,7 +251,7 @@ def evaluate(task: Task, kind: str, params: dict, rows: list[dict]) -> tuple[dic
         scores, evaluated = _score(task, train, preds), train
         meta = {"set": f"cv{folds}", "label": f"validation croisée {folds} plis groupés par passage ({len(train)} lignes d'entraînement)"}
     by_row = {r["id"]: ([list(s) for s in p] if task.is_spans else p) for r, p in zip(evaluated, preds)}
-    return {**meta, "n": len(evaluated), "scores": scores, "main": scores[task.metric]}, by_row, train
+    return {**meta, "n": len(evaluated), "scores": scores, "main": scores[task.metric]}, by_row, train + dev
 
 
 # ---------------------------------------------------------------- registre

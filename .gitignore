@@ -5,6 +5,8 @@ data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 data/v0.1/
+# étiquettes du dev et entrées de test de la compétition
+src/data/public_data/
 docs/internal/
 
 # ---------------------------------------------------------------- artefacts locaux
@@ -37,3 +39,6 @@ htmlcov/
 .gemini/
 .opencode/
 .impeccable/
+
+# sorties d'évaluation (contiennent les étiquettes du dev)
+reports/

@@ -2,7 +2,7 @@
 PY ?= .venv/bin/python
 NPM ?= npm --prefix web
 
-.PHONY: help install dataset static web api test clean
+.PHONY: help install dataset static web api test evaluate clean
 
 help:            ## Liste les commandes
 	@grep -E '^[a-z]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-9s %s\n", $$1, $$2}'
@@ -26,6 +26,9 @@ api:             ## Lance l'API et le site construit sur http://127.0.0.1:8000
 
 test:            ## Tests de l'API et du paquet
 	$(PY) -m pytest
+
+evaluate:        ## Évalue les modèles du registre (scorer officiel) et écrit reports/evaluation/*.csv
+	$(PY) -m src.analysis.evaluate_dev --all
 
 clean:           ## Supprime les caches et artefacts locaux (pas les données ni les modèles)
 	rm -rf .pytest_cache src/*.egg-info

@@ -110,3 +110,42 @@ def test_phase2_stance_encoder_model():
     assert m["kind"] == "stance_encoder" and 0 <= m["evaluation"]["main"] <= 1
     out = client.post(f"/api/models/{m['id']}/predict", json={"text": "Le dividende a été maintenu à 100 francs."}).json()
     assert out["label"] in ("LEGITIMATE", "NA")
+
+
+def test_phase3_actor_spans_model():
+    import pytest
+    from src.models.phase3 import spacy_available
+    if not spacy_available():
+        pytest.skip("spaCy ou fr_core_news_md absent")
+    m = client.post("/api/models", json={"task": "phase3", "kind": "actor_spans"}).json()
+    assert m["kind"] == "actor_spans" and m["params"] == {"C": 0.3, "threshold": 0.7, "max_spans": 3}
+    assert 0 <= m["evaluation"]["main"] <= 1
+    text = "Le Conseil d'administration de notre Société a décidé de maintenir le dividende malgré la crise."
+    out = client.post(f"/api/models/{m['id']}/predict", json={"text": text}).json()
+    assert len(out["spans"]) <= 3 and all(text[s["start"]:s["end"]] == s["text"] for s in out["spans"])
+
+
+def test_evaluate_dev_exports_csv(tmp_path):
+    from src.analysis.evaluate_dev import main as evaluate
+    client.post("/api/models", json={"task": "phase1", "kind": "majority"})
+    assert evaluate(["--all", "--phase", "phase1", "--out", str(tmp_path)]) == 0
+    summary = (tmp_path / "summary.csv").read_text().splitlines()
+    assert summary[0].startswith("phase,modele,nom,famille,actif,evaluation,lignes,score") and len(summary) > 1
+    assert list((tmp_path / "phase1").glob("*_predictions.csv")) and list((tmp_path / "phase1").glob("*_details.csv"))
+    # fichier externe : pas de jeu dev dans les données publiques
+    assert evaluate(["--phase", "phase1", "--predictions", str(next((tmp_path / "phase1").glob("*_predictions.csv"))),
+                     "--out", str(tmp_path)]) == 1
+
+
+def test_competition_source_merges_phases():
+    import pytest
+    from src.data.dataset import TASKS, competition_available, in_task, load_rows
+    if not competition_available():
+        pytest.skip("src/data/public_data absent")
+    rows, src = load_rows("competition")
+    assert src == "competition"
+    train = [r for r in rows if r["split"] == "train"]
+    assert len(train) == 95 and any(r["split"] == "dev" for r in rows) and any(r["split"] == "test" for r in rows)
+    for task in TASKS.values():
+        test = [r for r in rows if r["split"] == "test" and in_task(task, r)]
+        assert test and all(not r["spans"] and not r["rel"] and not r["stance"] for r in test)

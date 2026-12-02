@@ -18,7 +18,7 @@ dependencies = [
 [project.optional-dependencies]
 api = ["fastapi==0.115.6", "uvicorn[standard]==0.32.1"]
 data = ["openpyxl>=3.1"]                        # reconstruction du jeu de données depuis le classeur source
-nlp = ["torch==2.5.1", "transformers==4.46.3", "sentencepiece==0.2.0", "protobuf==5.29.1"]  # modèle NLI de la phase 1
+nlp = ["torch==2.5.1", "transformers==4.46.3", "sentencepiece==0.2.0", "protobuf==5.29.1", "spacy==3.8.2"]  # phases 1-3 (+ python -m spacy download fr_core_news_md)
 dev = ["ledger-detectives[api]", "pytest==8.3.4", "httpx==0.28.1"]
 
 [tool.setuptools.packages.find]
