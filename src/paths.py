@@ -1,12 +1,12 @@
 """Chemins du projet, définis à un seul endroit.
 
-La racine est le dossier du dépôt (deux niveaux au-dessus de src/ledger_detectives/) ;
+La racine est le dossier du dépôt (un niveau au-dessus de src/) ;
 la variable d'environnement LEDGER_ROOT permet de la déplacer (tests, déploiement).
 """
 import os
 from pathlib import Path
 
-ROOT = Path(os.environ.get("LEDGER_ROOT", Path(__file__).resolve().parents[2]))
+ROOT = Path(os.environ.get("LEDGER_ROOT", Path(__file__).resolve().parents[1]))
 
 DATA = ROOT / "data"
 RAW = DATA / "raw"                      # classeur source ANR.xlsx (jamais versionné, jamais modifié)

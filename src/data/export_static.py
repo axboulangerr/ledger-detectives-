@@ -1,6 +1,6 @@
 """Exporte les données publiques pour le site statique (GitHub Pages).
 
-    python -m ledger_detectives.data.export_static web/public/data
+    python -m src.data.export_static web/public/data
 
 N'écrit que les lignes d'entraînement de la source publique, quelle que soit LEDGER_DATA :
 dev, test et leurs étiquettes ne doivent jamais partir sur le site public.

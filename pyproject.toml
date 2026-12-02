@@ -18,11 +18,14 @@ dependencies = [
 [project.optional-dependencies]
 api = ["fastapi==0.115.6", "uvicorn[standard]==0.32.1"]
 data = ["openpyxl>=3.1"]                        # reconstruction du jeu de données depuis le classeur source
+nlp = ["torch==2.5.1", "transformers==4.46.3", "sentencepiece==0.2.0", "protobuf==5.29.1"]  # modèle NLI de la phase 1
 dev = ["ledger-detectives[api]", "pytest==8.3.4", "httpx==0.28.1"]
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["."]
+include = ["src*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-q"

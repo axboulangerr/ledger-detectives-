@@ -7,8 +7,8 @@ os.environ["LEDGER_DATA"] = "public"
 
 from fastapi.testclient import TestClient  # noqa: E402
 
-from ledger_detectives.data.export_static import main as export_static  # noqa: E402
-from ledger_detectives.api.main import app  # noqa: E402
+from src.data.export_static import main as export_static  # noqa: E402
+from src.api.main import app  # noqa: E402
 
 client = TestClient(app)
 
@@ -71,3 +71,42 @@ def test_static_export_is_train_only(tmp_path):
     rows = json.loads((tmp_path / "rows.json").read_text())
     assert len(rows) == 95 and {r["split"] for r in rows} == {"train"}
     assert json.loads((tmp_path / "stats.json").read_text())["source"] == "public"
+
+
+def test_phase1_direction_model():
+    m = client.post("/api/models", json={"task": "phase1", "kind": "direction"}).json()
+    assert m["params"]["C"] == 3.0 and 0 <= m["evaluation"]["main"] <= 1
+    back = {"text": "La perte de l'exercice est due à la révolte des indigènes.", "e1": "PERTE", "e2": "REVOLTE"}
+    fwd = {"text": "La révolte des indigènes a entraîné une lourde perte.", "e1": "REVOLTE", "e2": "PERTE"}
+    assert client.post(f"/api/models/{m['id']}/predict", json=back).json()["label"] == "IS_CAUSED_BY"
+    assert client.post(f"/api/models/{m['id']}/predict", json=fwd).json()["label"] == "CAUSES"
+
+
+def test_phase1_direction_nli_model():
+    import pytest
+    from src.models import nli
+    if not nli.available():
+        pytest.skip("torch/transformers absents (pip install -e '.[nlp]')")
+    m = client.post("/api/models", json={"task": "phase1", "kind": "direction_nli"}).json()
+    assert m["kind"] == "direction_nli" and 0 <= m["evaluation"]["main"] <= 1
+    back = {"text": "La perte de l'exercice est due à la révolte des indigènes.", "e1": "PERTE", "e2": "REVOLTE"}
+    assert client.post(f"/api/models/{m['id']}/predict", json=back).json()["label"] == "IS_CAUSED_BY"
+
+
+def test_phase2_stance_context_model():
+    m = client.post("/api/models", json={"task": "phase2", "kind": "stance_context"}).json()
+    assert m["kind"] == "stance_context" and m["evaluation"]["set"] == "cv5"
+    assert "groupés" in m["evaluation"]["label"] and 0 <= m["evaluation"]["main"] <= 1
+    out = client.post(f"/api/models/{m['id']}/predict", json={"text": "Le dividende a été maintenu à 100 francs."}).json()
+    assert out["label"] in ("LEGITIMATE", "NA") and set(out["probabilities"]) == {"LEGITIMATE", "NA"}
+
+
+def test_phase2_stance_encoder_model():
+    import pytest
+    from src.models import nli
+    if not nli.available():
+        pytest.skip("torch/transformers absents (pip install -e '.[nlp]')")
+    m = client.post("/api/models", json={"task": "phase2", "kind": "stance_encoder"}).json()
+    assert m["kind"] == "stance_encoder" and 0 <= m["evaluation"]["main"] <= 1
+    out = client.post(f"/api/models/{m['id']}/predict", json={"text": "Le dividende a été maintenu à 100 francs."}).json()
+    assert out["label"] in ("LEGITIMATE", "NA")

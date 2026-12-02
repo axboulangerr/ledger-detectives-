@@ -1,6 +1,6 @@
 """API du site MLOps Ledger Detectives.
 
-    uvicorn ledger_detectives.api.main:app --reload   # http://127.0.0.1:8000, documentation sur /docs
+    uvicorn src.api.main:app --reload   # http://127.0.0.1:8000, documentation sur /docs
 
 Sert aussi le site React construit (docs/) à la racine quand il existe.
 """

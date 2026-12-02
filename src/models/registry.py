@@ -17,13 +17,15 @@ import joblib
 from sklearn.dummy import DummyClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import KFold, StratifiedKFold
+from sklearn.model_selection import GroupKFold, StratifiedGroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.svm import LinearSVC
 
 from ..data.dataset import TASKS, Task, in_task, label_of
 from ..evaluation.scoring import official_score
 from ..paths import MODELS
+from .phase1 import build_direction_model
+from .phase2 import build_stance_model
 
 MODELS_DIR = MODELS
 CV_FOLDS = 5
@@ -37,9 +39,30 @@ PARAM_SPECS = {
     "balanced": {"type": "bool", "default": True, "label": "Pondérer les classes"},
     "with_capitalized": {"type": "bool", "default": True, "label": "Ajouter les mots capitalisés"},
     "min_length": {"type": "int", "min": 2, "max": 20, "default": 4, "label": "Longueur minimale d'un acteur"},
+    "with_text": {"type": "bool", "default": True, "label": "Ajouter les mots du passage (TF-IDF)"},
 }
 
 KINDS = {
+    "direction_nli": {"tasks": ("phase1",), "title": "Direction causale + modèle de langue (NLI)",
+                      "params": ("C", "with_text", "balanced"), "defaults": {"C": 3.0},
+                      "note": "La direction causale (ordre de e1 et e2, connecteurs) plus le jugement d'un modèle "
+                              "d'inférence multilingue pré-entraîné (mDeBERTa-v3) : « e1 est-il une cause ou une "
+                              "conséquence de e2 ? ». Meilleure approche mesurée pour la phase 1. Demande torch."},
+    "stance_encoder": {"tasks": ("phase2",), "title": "Stance : contexte + encodeur de phrases (e5)",
+                       "params": ("C", "balanced"),
+                       "note": "Le passage avec son contexte, lu à la fois mot à mot (TF-IDF) et par un encodeur de "
+                               "phrases multilingue pré-entraîné qui reconnaît une prise de position formulée "
+                               "autrement. Meilleure approche mesurée pour la phase 2. Demande torch."},
+    "stance_context": {"tasks": ("phase2",), "title": "Stance : passage + contexte",
+                       "params": ("C", "balanced"),
+                       "note": "Lit le passage avec le texte qui l'entoure : une prise de position se joue à l'échelle "
+                               "du paragraphe. TF-IDF de mots puis régression logistique. Version légère, sans "
+                               "modèle de langue."},
+    "direction": {"tasks": ("phase1",), "title": "Direction causale (ordre + connecteurs)",
+                  "params": ("C", "with_text", "balanced"), "defaults": {"C": 3.0},
+                  "note": "Repère e1 et e2 dans le passage, leur ordre et les connecteurs causaux "
+                          "(« dû à », « en raison de » contre « entraîner », « d'où »…), plus les mots du passage. "
+                          "Version légère, sans modèle de langue."},
     "tfidf_logreg": {"tasks": ("phase1", "phase2"), "title": "TF-IDF + régression logistique",
                      "params": ("ngram_max", "C", "context", "balanced"),
                      "note": "La baseline officielle du kit de démarrage."},
@@ -62,7 +85,8 @@ def kinds_for(task_key: str) -> list[dict]:
     for key, k in KINDS.items():
         if task_key in k["tasks"]:
             out.append({"kind": key, "title": k["title"], "note": k["note"],
-                        "params": [{"name": p, **PARAM_SPECS[p]} for p in k["params"]]})
+                        "params": [{"name": p, **PARAM_SPECS[p], **({"default": k["defaults"][p]} if p in k.get("defaults", {}) else {})}
+                                   for p in k["params"]]})
     return out
 
 
@@ -71,7 +95,7 @@ def clean_params(kind: str, raw: dict | None) -> dict:
     params = {}
     for name in KINDS[kind]["params"]:
         spec = PARAM_SPECS[name]
-        value = raw.get(name, spec["default"])
+        value = raw.get(name, KINDS[kind].get("defaults", {}).get(name, spec["default"]))
         if spec["type"] == "bool":
             value = bool(value)
         else:
@@ -101,7 +125,13 @@ def text_input(task: Task, row: dict, context: bool) -> str:
 class Classifier:
     def __init__(self, task: Task, kind: str, params: dict):
         self.task, self.kind, self.params = task, kind, params
-        if kind == "majority":
+        self.raw_rows = kind in ("direction", "direction_nli", "stance_context", "stance_encoder")  # lignes entières
+        if kind in ("stance_context", "stance_encoder"):
+            self.model = build_stance_model(C=params["C"], balanced=params["balanced"], encoder=kind == "stance_encoder")
+        elif self.raw_rows:
+            self.model = build_direction_model(C=params["C"], with_text=params["with_text"],
+                                               balanced=params["balanced"], nli=kind == "direction_nli")
+        elif kind == "majority":
             self.model = DummyClassifier(strategy="most_frequent")
         else:
             vec = TfidfVectorizer(ngram_range=(1, params["ngram_max"]), sublinear_tf=True)
@@ -111,6 +141,8 @@ class Classifier:
             self.model = make_pipeline(vec, clf)
 
     def _x(self, rows):
+        if getattr(self, "raw_rows", False):
+            return list(rows)
         return [text_input(self.task, r, self.params.get("context", False)) for r in rows]
 
     def fit(self, rows):
@@ -193,17 +225,19 @@ def evaluate(task: Task, kind: str, params: dict, rows: list[dict]) -> tuple[dic
     else:
         preds = [None] * len(train)
         labels = [label_of(task, r) for r in train]
-        folds = min(CV_FOLDS, len(train))
+        # Comme le split officiel : un même passage d'un même document ne se retrouve jamais des deux côtés.
+        groups = [f"{r['doc']}|{r['span']}" for r in train]
+        folds = min(CV_FOLDS, len(set(groups)))
         if not task.is_spans and min(labels.count(l) for l in set(labels)) >= folds:
-            splitter = StratifiedKFold(folds, shuffle=True, random_state=0).split(train, labels)
+            splitter = StratifiedGroupKFold(folds, shuffle=True, random_state=0).split(train, labels, groups)
         else:
-            splitter = KFold(folds, shuffle=True, random_state=0).split(train)
+            splitter = GroupKFold(folds).split(train, groups=groups)
         for fit_idx, test_idx in splitter:
             model = build(task, kind, params).fit([train[i] for i in fit_idx])
             for i, p in zip(test_idx, model.predict([train[i] for i in test_idx])):
                 preds[i] = p
         scores, evaluated = _score(task, train, preds), train
-        meta = {"set": f"cv{folds}", "label": f"validation croisée {folds} plis ({len(train)} lignes d'entraînement)"}
+        meta = {"set": f"cv{folds}", "label": f"validation croisée {folds} plis groupés par passage ({len(train)} lignes d'entraînement)"}
     by_row = {r["id"]: ([list(s) for s in p] if task.is_spans else p) for r, p in zip(evaluated, preds)}
     return {**meta, "n": len(evaluated), "scores": scores, "main": scores[task.metric]}, by_row, train
 

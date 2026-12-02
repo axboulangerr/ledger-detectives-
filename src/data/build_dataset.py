@@ -1,6 +1,6 @@
 """Build the normalised pilot dataset (v0.1) from the raw ANR.xlsx workbook.
 
-Usage: python -m ledger_detectives.data.build_dataset [workbook] [out_dir]   (or: make dataset)
+Usage: python -m src.data.build_dataset [workbook] [out_dir]   (or: make dataset)
 
 Reads  data/raw/ANR.xlsx   (never modified)
 Writes data/processed/annotations_v0.1.csv   every row: text, raw + normalised labels, flags, split
