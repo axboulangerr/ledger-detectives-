@@ -6,8 +6,8 @@
 | `processed/` | Tables normalisées produites par `make dataset` : `annotations_v0.1.csv`, `actors_v0.1.csv`. Contiennent dev et test. | non |
 | `public/` | `train_rows.json` : les 95 lignes d'entraînement publiables (7 documents). Source du site public. | oui |
 
-Le pipeline : `data/raw/ANR.xlsx` → `make dataset` → `data/processed/` → `make bundle` → `competition/` et `dist/bundle.zip`.
-Les étiquettes de test ne quittent jamais `data/processed/` et `competition/tasks/*/reference_data/`, tous deux ignorés par git.
+Le pipeline : `data/raw/ANR.xlsx` → `make dataset` → `data/processed/` (lu par l'API) ; `data/public/` → `make web` → site public.
+Les étiquettes de test ne quittent jamais `data/processed/`, ignoré par git.
 
 ## `public/train_rows.json`
 
@@ -28,4 +28,5 @@ Une entrée par passage annoté.
 | `held` | booléen | Stance `ILLEGITIMATE` mise de côté (hors phase 2) |
 | `spans` | liste | Spans d'acteurs `[début, fin)` dans `text` (phase 3) |
 
-Pour la définition exacte des tâches et des métriques, voir `competition/pages/` et le guide étudiant (`docs/student-guide/`).
+Pour la définition exacte des tâches et des métriques, voir le guide étudiant (`docs/student-guide/`) et les programmes de score
+(`src/ledger_detectives/evaluation/scorers/`).

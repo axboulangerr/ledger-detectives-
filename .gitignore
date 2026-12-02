@@ -5,19 +5,13 @@ data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 data/v0.1/
-competition/tasks/*/input_data/
-competition/tasks/*/reference_data/
-competition/public_data/
-competition/starting_kit/sample_submission_*.csv
 docs/internal/
-dist/
 
 # ---------------------------------------------------------------- artefacts locaux
 models/*
 !models/.gitkeep
 web/node_modules/
 web/public/data/
-.ipynb_checkpoints/
 
 # ---------------------------------------------------------------- Python
 __pycache__/

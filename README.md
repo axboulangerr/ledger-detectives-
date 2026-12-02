@@ -1,8 +1,8 @@
 # Les Détectives du Grand Livre (Ledger Detectives)
 
-Compétition étudiante en trois phases sur des textes d'affaires français (assemblées générales d'actionnaires et presse, 1907-1950),
-hébergée sur [Codabench](https://www.codabench.org/competitions/18766/). Ce dépôt contient la construction des données,
-le bundle Codabench, et un tableau de bord MLOps (site React + API Python) pour gérer les modèles de chaque phase.
+Trois tâches de TAL sur des textes d'affaires français (assemblées générales d'actionnaires et presse, 1907-1950), issues de la
+compétition étudiante [Codabench](https://www.codabench.org/competitions/18766/). Ce dépôt contient la construction des données
+et un tableau de bord MLOps (site React + API Python) pour entraîner, évaluer et choisir le modèle de chaque phase.
 
 | Phase | Tâche | Métrique |
 |---|---|---|
@@ -20,17 +20,14 @@ data/
   README.md            dictionnaire des données
 src/ledger_detectives/ paquet Python
   paths.py             tous les chemins du projet
-  data/                chargement (dataset), construction (build_dataset), bundle Codabench (make_bundle), export du site
+  data/                chargement (dataset), construction depuis le classeur (build_dataset), export du site
   analysis/            statistiques descriptives
-  evaluation/          appel des programmes de score officiels
+  evaluation/          programmes de score officiels de la compétition (scorers/) et leur appel
   models/              familles de modèles, entraînement, évaluation, registre
   api/                 API FastAPI (sert aussi le site construit)
-competition/           bundle Codabench : pages, programmes de score, kit de démarrage (structure imposée par Codabench)
 web/                   tableau de bord React (Vite), construit dans docs/
 docs/                  site publié sur GitHub Pages, guide étudiant (LaTeX + PDF), slides
-notebooks/             exploration des données
 references/            PRODUCT.md (produit) et DESIGN.md (système visuel du site)
-scripts/               utilitaires ponctuels (logo de la compétition)
 tests/                 tests de l'API et du paquet
 models/                registre local des modèles entraînés (non versionné)
 ```
@@ -55,36 +52,27 @@ Pour développer le front avec rechargement à chaud : `make static` puis `npm -
 - **Données** : passages d'archive filtrables, avec étiquettes, spans d'acteurs et prédictions des modèles actifs.
 - **Statistiques** et **Essai** (prédire avec le modèle actif d'une phase).
 
-Chaque score vient du programme de score officiel (`competition/tasks/*/scoring_program/score.py`) : sur le jeu dev quand
+Chaque score vient du programme de score officiel de la compétition (`src/ledger_detectives/evaluation/scorers/`) : sur le jeu dev quand
 `data/processed/` existe, sinon en validation croisée à 5 plis sur les lignes d'entraînement publiques.
 Sur GitHub Pages (Settings → Pages → branche `main`, dossier `/docs`), le site fonctionne seul avec les données publiques ;
 la gestion des modèles demande l'API locale (Chrome accepte qu'une page publique l'appelle ; Safari non).
 
-## Reconstruire les données et le bundle Codabench
+## Reconstruire les données
 
 ```sh
 # déposer le classeur source dans data/raw/ANR.xlsx
 make dataset        # data/processed/annotations_v0.1.csv + actors_v0.1.csv (split partagé par les trois phases)
-make bundle         # fichiers des phases dans competition/ + dist/bundle.zip
 make web            # export des lignes publiques + build du site dans docs/
 ```
 
-Téléverser ensuite `dist/bundle.zip` dans Codabench (Benchmarks > Management > Upload).
-`LEDGER_DATA=auto|public|local` choisit la source de l'API (auto : `data/processed/` si présent). L'export du site
+Avec `data/processed/`, l'API évalue sur le jeu dev et la page d'un modèle propose son fichier `predictions_phaseN.csv`
+sur les lignes de test. `LEDGER_DATA=auto|public|local` choisit la source de l'API (auto : `data/processed/` si présent). L'export du site
 n'écrit jamais que les lignes d'entraînement publiques.
 
 ## Ce qui n'est pas versionné
 
-Le corpus, les tables dérivées et les étiquettes de test cachées (`data/raw/`, `data/processed/`, `competition/public_data/`,
-`competition/tasks/*/input_data/`, `competition/tasks/*/reference_data/`) ne sont pas dans ce dépôt, pour que les participants
-ne puissent pas y lire les réponses. Avec le classeur source, tout se reconstruit.
-
-## Si Codabench est indisponible
-
-- **Baselines** : `python competition/starting_kit/baselines.py phase1|phase2|phase3 <public_data> predictions_phaseN.csv`.
-- **Score local sur le jeu dev** : `python competition/starting_kit/evaluate_dev.py phaseN <predictions_dev.csv> <public_data>`
-  lance le même programme de score que Codabench.
-- **Prédictions de test** : les envoyer à l'enseignant, qui les note avec `competition/tasks/*/scoring_program/` sur les étiquettes cachées.
+Le corpus, les tables dérivées et les étiquettes de test (`data/raw/`, `data/processed/`) ne sont pas dans ce dépôt, pour que
+les réponses du test ne soient jamais publiques. Avec le classeur source, tout se reconstruit.
 
 ## Licence
 

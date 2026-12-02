@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ledger-detectives"
 version = "1.0.0"
-description = "Les Détectives du Grand Livre : données, modèles et API MLOps pour la compétition Codabench (textes d'affaires français, 1907-1950)."
+description = "Les Détectives du Grand Livre : données, modèles et tableau de bord MLOps sur des textes d'affaires français (1907-1950)."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
@@ -17,8 +17,7 @@ dependencies = [
 
 [project.optional-dependencies]
 api = ["fastapi==0.115.6", "uvicorn[standard]==0.32.1"]
-data = ["openpyxl>=3.1", "pillow>=10"]          # reconstruction du jeu de données et du logo
-notebooks = ["pandas>=2.2", "jupyterlab>=4.2"]
+data = ["openpyxl>=3.1"]                        # reconstruction du jeu de données depuis le classeur source
 dev = ["ledger-detectives[api]", "pytest==8.3.4", "httpx==0.28.1"]
 
 [tool.setuptools.packages.find]

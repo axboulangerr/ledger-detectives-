@@ -51,6 +51,8 @@ def test_model_lifecycle():
     assert pred["label"] in ("CAUSES", "IS_CAUSED_BY")
     preds = client.get(f"/api/models/{second['id']}/predictions").json()["predictions"]
     assert len(preds) == 59
+    # données publiques : aucune ligne de test, donc pas de fichier de soumission
+    assert client.get(f"/api/models/{second['id']}/submission").status_code == 409
 
 
 def test_spans_model_and_validation():

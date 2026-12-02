@@ -29,7 +29,7 @@ Réussite : l'équipe sait à tout moment quel modèle sert chaque phase, avec q
 ## Positioning
 
 Les modèles sont évalués par les mêmes programmes de score que Codabench
-(`competition/tasks/*/scoring_program/score.py`), et chaque prédiction se lit directement
+(`src/ledger_detectives/evaluation/scorers/`), et chaque prédiction se lit directement
 sur le texte d'archive (1907-1950) qu'elle concerne.
 
 ## Operating Context
@@ -43,19 +43,19 @@ sur le texte d'archive (1907-1950) qu'elle concerne.
 
 - Données publiques : 95 lignes d'entraînement, 7 documents (`data/public/train_rows.json`).
   Les ensembles dev et test et leurs étiquettes ne sont pas publics et ne doivent jamais partir sur le site public.
-- Si le classeur ou les CSV dérivés (`data/processed/`, `competition/public_data/`) existent en local, l'API peut les utiliser ;
+- Si le classeur ou les CSV dérivés (`data/processed/`) existent en local, l'API peut les utiliser ;
   l'export statique pour GitHub Pages n'utilise que les lignes d'entraînement publiques.
 - Langue de l'interface : français.
 - Dépôt : travail uniquement sur le fork ; le dépôt d'origine (celui de l'enseignante) n'est jamais modifié.
 
 ## Brand Commitments
 
-- Nom : « Les Détectives du Grand Livre » / Ledger Detectives. Logo existant : `competition/logo.png`.
+- Nom : « Les Détectives du Grand Livre » / Ledger Detectives.
 
 ## Evidence on Hand
 
 - Lignes annotées publiques : `data/public/train_rows.json` (95 lignes).
-- Scorers officiels et baselines : `competition/tasks/*/scoring_program/`, `competition/starting_kit/baselines.py`.
+- Scorers officiels : `src/ledger_detectives/evaluation/scorers/` ; baselines : familles `tfidf_logreg` et `capitalized` du registre.
 - Aucun score de classement, aucun résultat Codabench : ne pas en inventer.
 
 ## Product Principles

@@ -18,9 +18,5 @@ ANNOTATIONS = PROCESSED / "annotations_v0.1.csv"
 ACTORS = PROCESSED / "actors_v0.1.csv"
 PUBLIC_ROWS = PUBLIC / "train_rows.json"
 
-COMPETITION = ROOT / "competition"      # bundle Codabench (structure imposée par Codabench)
-PUBLIC_DATA = COMPETITION / "public_data"
-DIST = ROOT / "dist"                    # bundle.zip à téléverser sur Codabench
-
 MODELS = Path(os.environ.get("LEDGER_MODELS", ROOT / "models"))  # registre local des modèles
 SITE = ROOT / "docs"                    # site construit (GitHub Pages)

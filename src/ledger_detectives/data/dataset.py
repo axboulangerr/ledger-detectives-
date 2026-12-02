@@ -18,7 +18,7 @@ from pathlib import Path
 
 from ..paths import ACTORS as LOCAL_ACT
 from ..paths import ANNOTATIONS as LOCAL_ANN
-from ..paths import PUBLIC_DATA, PUBLIC_ROWS, ROOT  # noqa: F401  (réexportés pour l'API)
+from ..paths import PUBLIC_ROWS
 
 
 @dataclass(frozen=True)
@@ -28,8 +28,7 @@ class Task:
     short: str
     metric: str          # clé principale dans scores.json
     metric_label: str
-    scorer_dir: str      # competition/tasks/<scorer_dir>/scoring_program/score.py
-    public_folder: str   # competition/public_data/<public_folder>
+    scorer: str          # evaluation/scorers/<scorer>.py
     pred_col: str | None
     labels: tuple[str, ...] = ()
 
@@ -40,11 +39,11 @@ class Task:
 
 TASKS: dict[str, Task] = {
     "phase1": Task("phase1", "Relation causale", "Cause ou causé par", "rel_macro_f1", "macro-F1",
-                   "task1_direction", "phase1_direction", "rel_type", ("CAUSES", "IS_CAUSED_BY")),
+                   "task1_direction", "rel_type", ("CAUSES", "IS_CAUSED_BY")),
     "phase2": Task("phase2", "Stance sur le profit", "Profit légitime ou non annoté", "stance_macro_f1", "macro-F1",
-                   "task2_stance", "phase2_stance", "stance", ("LEGITIMATE", "NA")),
+                   "task2_stance", "stance", ("LEGITIMATE", "NA")),
     "phase3": Task("phase3", "Spans d'acteurs", "Passages où un acteur apparaît", "span_f1", "F1 de span (IoU ≥ 0,5)",
-                   "task3_actors", "phase3_actors", None),
+                   "task3_actors", None),
 }
 
 

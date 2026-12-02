@@ -17,10 +17,10 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from ..analysis import stats as stats_mod
-from ..data.dataset import TASKS, filter_rows, load_rows, local_available, summary
+from ..data.dataset import TASKS, filter_rows, in_task, load_rows, local_available, summary
 from ..evaluation.scoring import ScoringError
 from ..models.registry import KINDS, Registry, kinds_for
-from ..paths import MODELS, PUBLIC_DATA, ROOT, SITE
+from ..paths import MODELS, SITE
 
 app = FastAPI(title="Ledger Detectives — API MLOps", version="1.0.0",
               description="Données, statistiques et registre des modèles pour les trois phases.")
@@ -60,7 +60,7 @@ def health():
     rows, source = rows_and_source()
     return {"status": "ok", "data_source": source, "rows": len(rows), "local_csv": local_available(),
             "has_dev": any(r["split"] == "dev" for r in rows),
-            "has_test_inputs": (PUBLIC_DATA / "phase1_direction" / "test_inputs.csv").exists(),
+            "has_test_inputs": any(r["split"] == "test" for r in rows),
             "models": len(registry.list())}
 
 
@@ -192,29 +192,23 @@ def predict_active(task: str, req: PredictRequest):
 
 @app.get("/api/models/{model_id}/submission", response_class=PlainTextResponse)
 def submission(model_id: str):
-    """Fichier predictions_phaseN.csv sur les entrées de test, si competition/public_data est présent."""
+    """Fichier predictions_phaseN.csv sur les lignes de test (données locales uniquement : le test n'est jamais public)."""
     m = _model_or_404(model_id)
     task = TASKS[m["task"]]
-    name = "test_texts.csv" if task.is_spans else "test_inputs.csv"
-    path = PUBLIC_DATA / task.public_folder / name
-    if not path.exists():
-        raise HTTPException(409, f"Entrées de test absentes ({path.relative_to(ROOT)}) : "
-                                 "reconstruisez le bundle avec `make bundle`.")
-    with open(path, newline="", encoding="utf-8") as f:
-        inputs = list(csv.DictReader(f))
-    rows = [{"id": r["row_id"], "span": r.get("span_text", ""), "text": r.get("text", ""),
-             "pre": r.get("pre_context", ""), "post": r.get("post_context", ""),
-             "e1": r.get("e1_event", ""), "e2": r.get("e2_event", "")} for r in inputs]
+    rows, _ = rows_and_source()
+    test = [r for r in rows if r["split"] == "test" and in_task(task, r)]
+    if not test:
+        raise HTTPException(409, "Aucune ligne de test : placez le classeur dans data/raw/ puis lancez `make dataset`.")
     model = registry.load(model_id)
     out = io.StringIO()
     w = csv.writer(out)
     if task.is_spans:
         w.writerow(["row_id", "start", "end"])
-        for r, spans in zip(rows, model.predict(rows)):
+        for r, spans in zip(test, model.predict(test)):
             w.writerows([r["id"], a, b] for a, b in spans)
     else:
         w.writerow(["row_id", task.pred_col])
-        w.writerows([r["id"], p] for r, p in zip(rows, model.predict(rows)))
+        w.writerows([r["id"], p] for r, p in zip(test, model.predict(test)))
     filename = f"predictions_{task.key}.csv"
     return PlainTextResponse(out.getvalue(), media_type="text/csv",
                              headers={"Content-Disposition": f'attachment; filename="{filename}"'})

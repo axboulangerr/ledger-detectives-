@@ -1,1 +1,0 @@
-command: python3 score.py /app/input/res /app/input/ref /app/output
