@@ -19,8 +19,7 @@ annoté est souvent le bloc le plus court) et un seuil assez haut.
 Seul le texte est utilisé (pas les événements e1/e2), comme dans les entrées officielles de la phase 3.
 Le texte suit la structure « contexte avant / ligne vide / passage / ligne vide / contexte après » : quand il a
 trois blocs, le passage annoté est celui du milieu, et c'est là que se trouvent la plupart des spans.
-Dépendance optionnelle : spaCy et son modèle français (pip install -e ".[nlp]" puis
-python -m spacy download fr_core_news_md).
+Dépendance : spaCy et son modèle français (python -m spacy download fr_core_news_md).
 """
 from __future__ import annotations
 
@@ -60,7 +59,7 @@ def _parse(text: str):
         if text not in _docs:
             if _nlp is None:
                 if not spacy_available():
-                    raise RuntimeError("Ce modèle demande spaCy et son modèle français : pip install -e \".[nlp]\" "
+                    raise RuntimeError("Ce modèle demande spaCy et son modèle français : pip install -e . "
                                        f"puis python -m spacy download {SPACY_MODEL}")
                 import spacy
                 _nlp = spacy.load(SPACY_MODEL)
@@ -140,77 +139,18 @@ def _features(text: str, span: tuple[int, int], kind: str, blocks, doc) -> dict:
     return f
 
 
-def _percentile(values: np.ndarray) -> np.ndarray:
-    """Rang de chaque valeur parmi les candidats du même texte (0 = plus faible, 1 = plus forte)."""
-    if len(values) < 2:
-        return np.ones(len(values))
-    return values.argsort().argsort() / (len(values) - 1)
-
-
-def _semantic_features(text: str, spans, blocks, doc) -> list[dict]:
-    """Similarité (encodeur e5) du candidat avec son bloc, sa phrase et tout le texte, en valeur et en rang."""
-    from .encoder import embed
-    sents = [(s.start_char, s.end_char) for s in doc.sents]
-    block_of = [next((j for j, (s, e) in enumerate(blocks) if s <= a < e), 0) for a, _ in spans]
-    sent_of = [next((j for j, (s, e) in enumerate(sents) if s <= a < e), 0) for a, _ in spans]
-    C = np.array(embed([text[a:b] for a, b in spans]))
-    B = np.array(embed([text[s:e] for s, e in blocks]))
-    S = np.array(embed([text[s:e] for s, e in sents]))
-    T = np.array(embed([text]))[0]
-    sim_block = np.einsum("ij,ij->i", C, B[block_of])
-    sim_sent = np.einsum("ij,ij->i", C, S[sent_of])
-    sim_text = C @ T
-    ranks = [_percentile(v) for v in (sim_block, sim_sent, sim_text)]
-    return [{"sim_bloc": sim_block[k], "sim_phrase": sim_sent[k], "sim_texte": sim_text[k],
-             "rang_sim_bloc": ranks[0][k], "rang_sim_phrase": ranks[1][k], "rang_sim_texte": ranks[2][k]}
-            for k in range(len(spans))]
-
-
-def _event_features(row: dict, text: str, spans) -> list[dict]:
-    """Proximité du candidat avec les événements e1/e2 : mots de l'étiquette retrouvés, similarité e5."""
-    from .encoder import embed
-    labels = [row.get(k, "") for k in ("e1", "e2") if row.get(k)]
-    if not labels:
-        return [{} for _ in spans]
-    words = [[w[:6] for w in norm(lab).replace("_", " ").split() if len(w) > 3] for lab in labels]
-    C = np.array(embed([text[a:b] for a, b in spans]))
-    E = np.array(embed([lab.replace("_", " ").lower() for lab in labels]))
-    sims = (C @ E.T).max(1)
-    rank = _percentile(sims)
-    out = []
-    for k, (a, b) in enumerate(spans):
-        t = norm(text[a:b])
-        share = max((sum(w in t for w in ws) / max(len(ws), 1) for ws in words), default=0.0)
-        out.append({"evt_mots": share, "evt_sim": sims[k], "evt_rang_sim": rank[k]})
-    return out
-
-
 class ActorSpanTagger:
-    """Génère les candidats, les classe, puis décode les spans retenus pour chaque texte.
+    """Génère les candidats, les classe, puis décode les spans retenus pour chaque texte."""
 
-    ranker : "logreg" (régression logistique, traits + mots) ou "gbt" (gradient boosting sur les traits,
-    qui capte leurs interactions) ; semantic : ajoute les similarités e5 ; events : ajoute la proximité avec
-    les événements e1/e2 quand la ligne les fournit (en compétition, via les entrées de la phase 1).
-    """
-
-    def __init__(self, C: float = 0.3, threshold: float = 0.7, max_spans: int = 3, ranker: str = "logreg",
-                 semantic: bool = False, events: bool = False):
+    def __init__(self, C: float = 0.3, threshold: float = 0.7, max_spans: int = 3):
         self.C, self.threshold, self.max_spans = C, threshold, max_spans
-        self.ranker, self.semantic, self.events = ranker, semantic, events
 
-    def _table(self, row: dict):
-        text = row["text"]
+    def _table(self, text: str):
         doc = _parse(text)
         blocks = _blocks(text)
         cands = candidates(text)
         spans = list(cands)
         feats = [_features(text, s, cands[s], blocks, doc) for s in spans]
-        if spans and self.semantic:
-            for f, extra in zip(feats, _semantic_features(text, spans, blocks, doc)):
-                f.update(extra)
-        if spans and self.events:
-            for f, extra in zip(feats, _event_features(row, text, spans)):
-                f.update(extra)
         words = [norm(text[a:b]) for a, b in spans]
         return spans, feats, words
 
@@ -218,30 +158,21 @@ class ActorSpanTagger:
         if fit:
             self.dv_ = DictVectorizer().fit(feats)
             self.tv_ = TfidfVectorizer(sublinear_tf=True, min_df=2).fit(words)
-        if self.ranker == "gbt":
-            return self.dv_.transform(feats).toarray()
         return hstack([self.dv_.transform(feats), self.tv_.transform(words) * 0.5]).tocsr()
 
     def fit(self, rows):
         feats, words, y = [], [], []
         for r in rows:
-            spans, f, w = self._table(r)
-            gold = [tuple(g) for g in r["spans"]]
+            spans, f, w = self._table(r["text"])
             feats += f
             words += w
-            y += [int(any(iou(s, g) >= 0.5 for g in gold)) for s in spans]
-        X = self._matrix(feats, words, fit=True)
-        if self.ranker == "gbt":
-            from sklearn.ensemble import HistGradientBoostingClassifier
-            self.clf_ = HistGradientBoostingClassifier(max_depth=3, learning_rate=0.05, max_iter=300,
-                                                       l2_regularization=1.0, class_weight="balanced",
-                                                       random_state=0).fit(X, y)
-        else:
-            self.clf_ = LogisticRegression(C=self.C, max_iter=5000, class_weight="balanced").fit(X, y)
+            y += [int(any(iou(s, g) >= 0.5 for g in r["spans"])) for s in spans]
+        self.clf_ = LogisticRegression(C=self.C, max_iter=5000, class_weight="balanced").fit(
+            self._matrix(feats, words, fit=True), y)
         return self
 
-    def _decode(self, row: dict) -> list[tuple[int, int]]:
-        cand, f, w = self._table(row)
+    def spans(self, text: str) -> list[tuple[int, int]]:
+        cand, f, w = self._table(text)
         if not cand:
             return []
         p = self.clf_.predict_proba(self._matrix(f, w))[:, 1]
@@ -253,12 +184,9 @@ class ActorSpanTagger:
                 kept.append(cand[i])
         return sorted(kept)
 
-    def spans(self, text: str) -> list[tuple[int, int]]:
-        return self._decode({"text": text})
-
     def predict(self, rows) -> list[list[tuple[int, int]]]:
-        return [self._decode(r) for r in rows]
+        return [self.spans(r["text"]) for r in rows]
 
-    def explain(self, row) -> dict:
-        text = row.get("text", "")
-        return {"spans": [{"start": a, "end": b, "text": text[a:b]} for a, b in self._decode(row)]}
+
+def build_model():
+    return ActorSpanTagger()

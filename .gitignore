@@ -1,35 +1,19 @@
-# ---------------------------------------------------------------- données non publiques
-# Le corpus, les tables dérivées, les entrées et les étiquettes de test ne doivent jamais être publiés.
-data/raw/*
-data/processed/*
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-data/v0.1/
-# étiquettes du dev et entrées de test de la compétition
-src/data/public_data/
-docs/internal/
+# données de la compétition (étiquettes du dev, entrées de test) et sorties qui les contiennent
+data/public_data/
+reports/
 
-# ---------------------------------------------------------------- artefacts locaux
-models/*
-!models/.gitkeep
-web/node_modules/
-web/public/data/
-
-# ---------------------------------------------------------------- Python
+# caches et environnement
+.cache/
+.venv/
 __pycache__/
 *.py[cod]
 *.egg-info/
-.venv/
-venv/
 .pytest_cache/
-.coverage
-htmlcov/
-
-# ---------------------------------------------------------------- outils locaux (assistants, éditeurs, système)
 .DS_Store
+
+# outils locaux (assistants, éditeurs)
 .idea/
 .vscode/
-.env
 .agent/
 .agents/
 .agents copy/
@@ -39,6 +23,3 @@ htmlcov/
 .gemini/
 .opencode/
 .impeccable/
-
-# sorties d'évaluation (contiennent les étiquettes du dev)
-reports/
