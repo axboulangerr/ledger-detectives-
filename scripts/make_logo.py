@@ -1,4 +1,4 @@
-"""Draw logo.png (512x512). Usage: python3 -I data/scripts/make_logo.py"""
+"""Draw competition/logo.png (512x512). Usage: python scripts/make_logo.py (needs Pillow)."""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -52,4 +52,4 @@ mask = Image.new("L", (W, W), 0)
 ImageDraw.Draw(mask).rounded_rectangle([0, 0, W, W], radius=70 * S, fill=255)
 out = Image.new("RGB", (W, W), "white")
 out.paste(im, mask=mask)
-out.resize((512, 512), Image.LANCZOS).save(Path(__file__).resolve().parents[2] / "competition" / "logo.png")
+out.resize((512, 512), Image.LANCZOS).save(Path(__file__).resolve().parents[1] / "competition" / "logo.png")

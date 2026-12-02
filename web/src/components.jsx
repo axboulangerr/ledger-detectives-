@@ -170,9 +170,9 @@ export function NeedsApi({ what }) {
   return (
     <section className="notice">
       <h3>{what} demande l'API Python.</h3>
-      <p>Le site public ne contient que les 95 lignes d'entraînement. Lancez l'API sur votre machine, puis connectez-vous depuis l'indicateur en haut à droite :</p>
-      <pre>{`python3 -m venv .venv && .venv/bin/pip install -r requirements-api.txt
-.venv/bin/uvicorn api.main:app`}</pre>
+      <p>Le site public ne contient que les 95 lignes d'entraînement. Lancez l'API sur votre machine, puis connectez-vous depuis l'indicateur de la barre latérale :</p>
+      <pre>{`make install   # une fois : .venv, paquet Python, front
+make api       # API + site sur http://127.0.0.1:8000`}</pre>
       <p>Elle répond sur <code>http://127.0.0.1:8000</code> ; sa documentation interactive est sur <code>/docs</code>.</p>
     </section>
   )

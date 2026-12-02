@@ -41,9 +41,9 @@ sur le texte d'archive (1907-1950) qu'elle concerne.
 
 ## Capabilities and Constraints
 
-- Données publiques : 95 lignes d'entraînement, 7 documents (extraites de l'ancienne page `docs/index.html`).
+- Données publiques : 95 lignes d'entraînement, 7 documents (`data/public/train_rows.json`).
   Les ensembles dev et test et leurs étiquettes ne sont pas publics et ne doivent jamais partir sur le site public.
-- Si le classeur ou les CSV dérivés (`data/v0.1/`, `competition/public_data/`) existent en local, l'API peut les utiliser ;
+- Si le classeur ou les CSV dérivés (`data/processed/`, `competition/public_data/`) existent en local, l'API peut les utiliser ;
   l'export statique pour GitHub Pages n'utilise que les lignes d'entraînement publiques.
 - Langue de l'interface : français.
 - Dépôt : travail uniquement sur le fork ; le dépôt d'origine (celui de l'enseignante) n'est jamais modifié.

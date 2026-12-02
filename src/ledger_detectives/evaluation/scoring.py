@@ -8,7 +8,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-from .data import ROOT, Task
+from ..data.dataset import Task
+from ..paths import COMPETITION
 
 
 class ScoringError(RuntimeError):
@@ -16,9 +17,9 @@ class ScoringError(RuntimeError):
 
 
 def scorer_path(task: Task) -> Path:
-    path = ROOT / "competition" / "tasks" / task.scorer_dir / "scoring_program" / "score.py"
+    path = COMPETITION / "tasks" / task.scorer_dir / "scoring_program" / "score.py"
     if not path.exists():  # kit de démarrage seul : copie fournie dans starting_kit/scorers
-        path = ROOT / "competition" / "starting_kit" / "scorers" / f"{task.scorer_dir}.py"
+        path = COMPETITION / "starting_kit" / "scorers" / f"{task.scorer_dir}.py"
     return path
 
 

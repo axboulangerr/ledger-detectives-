@@ -47,7 +47,7 @@ function TaskBlock({ k, t }) {
           </dl>
           <div style={{ marginTop: 16 }}>
             <DistTable caption="Nombre de spans par ligne" labelHead="Spans par ligne" valueLabel="Lignes"
-              rows={[...t.spans_per_row].sort((a, b) => a.value - b.value).map((d) => ({ label: String(d.value), count: d.count }))} light />
+              rows={[...t.spans_per_row].sort((a, b) => a.value - b.value).map((d) => ({ label: String(d.value), count: d.count }))} />
           </div>
         </>
       )}
@@ -129,7 +129,7 @@ export default function Statistiques() {
                 <thead><tr><th scope="col">Événement 1 → événement 2</th><th scope="col">Relation</th><th scope="col" className="r">Lignes</th></tr></thead>
                 <tbody>
                   {s.events.map((e) => (
-                    <tr key={`${e.e1}-${e.e2}-${e.rel}`}><td>{e.e1} → {e.e2}</td><td className="tag">{e.rel}</td><td className="r num">{fmtInt(e.count)}</td></tr>
+                    <tr key={`${e.e1}-${e.e2}-${e.rel}`}><td className="event-pair">{e.e1.replaceAll('_', '_\u200b')} → {e.e2.replaceAll('_', '_\u200b')}</td><td className="tag">{e.rel}</td><td className="r num">{fmtInt(e.count)}</td></tr>
                   ))}
                 </tbody>
               </table>
@@ -149,7 +149,7 @@ export default function Statistiques() {
             <div className="section-head"><h2>Années et drapeaux</h2></div>
             <DistTable caption="Lignes par année" labelHead="Année" valueLabel="Lignes" rows={s.years.map((y) => ({ label: y.value, count: y.count }))} />
             <div style={{ marginTop: 24 }}>
-              {s.flags.length ? <DistTable caption="Drapeaux de normalisation" labelHead="Drapeau" valueLabel="Lignes" rows={dist(s.flags)} light />
+              {s.flags.length ? <DistTable caption="Drapeaux de normalisation" labelHead="Drapeau" valueLabel="Lignes" rows={dist(s.flags)} />
                 : <p className="muted">Aucun drapeau.</p>}
             </div>
           </div>

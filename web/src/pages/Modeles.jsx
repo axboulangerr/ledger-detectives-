@@ -2,10 +2,9 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { TASKS } from '../api.js'
 import { href, useApp } from '../App.jsx'
 import { NeedsApi, TrainPanel } from '../components.jsx'
-import { fmtDelta, fmtScore, fmtWhen, plural } from '../format.js'
-import { nameOf } from '../format.js'
+import { fmtDelta, fmtScore, fmtWhen, nameOf, plural } from '../format.js'
 
-function paramsText(m) {
+export function paramsText(m) {
   const p = m.params || {}
   const bits = []
   if ('ngram_max' in p) bits.push(`n-grammes 1–${p.ngram_max}`)
@@ -17,7 +16,22 @@ function paramsText(m) {
   return bits.join(' · ') || 'sans paramètre'
 }
 
-function Poste({ task, model, count, online, checking }) {
+function Poste({ task, model, best, count, online, checking }) {
+  const { api, refreshModels, notify } = useApp()
+  const [busy, setBusy] = useState(false)
+  async function promote() {
+    setBusy(true)
+    try {
+      await api.promote(best.id)
+      await refreshModels()
+      notify(`« ${nameOf(best.name)} » est maintenant le modèle actif de la phase ${task.n}.`)
+    } catch (e) {
+      notify(e.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+  const gain = model && best ? best.evaluation.main - model.evaluation.main : 0
   return (
     <div className="poste">
       <h2 className="poste-title">Phase {task.n} · {task.title}</h2>
@@ -31,6 +45,12 @@ function Poste({ task, model, count, online, checking }) {
         {task.metricLabel} · {model ? `${model.evaluation.label} · ` : ''}
         {online ? plural(count, 'modèle au registre', 'modèles au registre') : checking ? '' : "Disponible quand l'API est connectée"}
       </p>
+      {gain > 0.0005 && (
+        <p className="poste-hint">
+          <span>Mieux au registre : <a href={href('modeles', best.id)}>{nameOf(best.name)}</a> <span className="num">{fmtDelta(gain).text}</span></span>
+          <button className="btn link" onClick={promote} disabled={busy}>{busy ? 'Promotion…' : 'Promouvoir'}</button>
+        </p>
+      )}
     </div>
   )
 }
@@ -49,7 +69,7 @@ function DeleteButton({ onConfirm, disabled }) {
   )
 }
 
-function RegistreGroup({ task, models }) {
+export function RegistreGroup({ task, models }) {
   const { api, refreshModels, notify } = useApp()
   const wrap = useRef(null)
   const activeRow = useRef(null)
@@ -145,7 +165,7 @@ function RegistreGroup({ task, models }) {
   )
 }
 
-function FirstRun() {
+export function FirstRun() {
   const { api, refreshModels, notify } = useApp()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
@@ -177,36 +197,40 @@ function FirstRun() {
   )
 }
 
-export default function Bilan() {
+export function BilanPostes() {
+  const { mode, models } = useApp()
+  const online = mode === 'online'
+  const byTask = (key) => models.filter((m) => m.task === key)
+  const bestOf = (key) => byTask(key).reduce((b, m) => (!b || m.evaluation.main > b.evaluation.main ? m : b), null)
+  return (
+    <div className="bilan">
+      {Object.values(TASKS).map((t) => (
+        <Poste key={t.key} task={t} online={online} checking={mode === 'checking'}
+          model={byTask(t.key).find((m) => m.active)} best={bestOf(t.key)} count={byTask(t.key).length} />
+      ))}
+    </div>
+  )
+}
+
+export default function Modeles({ train = false }) {
   const { mode, models, health } = useApp()
-  const [training, setTraining] = useState(false)
+  const [training, setTraining] = useState(train)
   const online = mode === 'online'
   const byTask = (key) => models.filter((m) => m.task === key)
   const evalWord = health?.has_dev ? 'sur le jeu dev' : "en validation croisée à 5 plis sur les lignes d'entraînement"
 
   return (
     <>
-      <section className="section">
-        <div className="section-head">
-          <div>
-            <h1>Bilan des modèles</h1>
-            <p className="lede">
-              Le modèle actif de chaque phase et son score, calculé par le programme de score officiel de la compétition{online ? ` ${evalWord}` : ''}.
-            </p>
-          </div>
+      <header className="page-head">
+        <div>
+          <h1>Modèles</h1>
+          <p className="lede">
+            Le registre complet, phase par phase. Chaque score vient du programme de score officiel de la compétition{online ? `, ${evalWord}` : ''}.
+          </p>
         </div>
-        <div className="bilan">
-          {Object.values(TASKS).map((t) => (
-            <Poste key={t.key} task={t} online={online} checking={mode === 'checking'} model={byTask(t.key).find((m) => m.active)} count={byTask(t.key).length} />
-          ))}
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="registre">
-        <div className="section-head">
-          <h2 id="registre">Registre des modèles</h2>
-          {online && models.length > 0 && !training && <button className="btn" onClick={() => setTraining(true)}>Entraîner un modèle</button>}
-        </div>
+        {online && models.length > 0 && !training && <button className="btn" onClick={() => setTraining(true)}>Entraîner un modèle</button>}
+      </header>
+      <section className="section" aria-label="Registre des modèles">
         {mode === 'checking' && <div className="skeleton-line" style={{ width: '60%' }} />}
         {mode === 'offline' && <NeedsApi what="La gestion des modèles" />}
         {online && training && <TrainPanel onDone={() => setTraining(false)} onCancel={() => setTraining(false)} />}

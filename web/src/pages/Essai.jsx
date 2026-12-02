@@ -83,7 +83,7 @@ export default function Essai() {
             <button className="btn" type="submit" disabled={busy || !active || !text.trim()}>{busy ? 'Prédiction…' : 'Prédire'}</button>
             <button className="btn quiet" type="button" onClick={example}>Prendre une ligne au hasard</button>
           </div>
-          {!active && <p className="muted">Aucun modèle actif pour cette phase : <a href={href()}>entraînez-en un</a>.</p>}
+          {!active && <p className="muted">Aucun modèle actif pour cette phase : <a href={href('modeles', 'nouveau')}>entraînez-en un</a>.</p>}
         </form>
 
         <div>

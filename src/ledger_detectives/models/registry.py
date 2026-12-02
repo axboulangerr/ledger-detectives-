@@ -21,10 +21,11 @@ from sklearn.model_selection import KFold, StratifiedKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.svm import LinearSVC
 
-from .data import ROOT, TASKS, Task, in_task, label_of
-from .scoring import official_score
+from ..data.dataset import TASKS, Task, in_task, label_of
+from ..evaluation.scoring import official_score
+from ..paths import MODELS
 
-MODELS_DIR = ROOT / "models"
+MODELS_DIR = MODELS
 CV_FOLDS = 5
 
 # ---------------------------------------------------------------- familles

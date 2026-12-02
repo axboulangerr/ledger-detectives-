@@ -1,10 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { DEFAULT_API, client, discover, rememberApi, staticData } from './api.js'
-import Bilan from './pages/Bilan.jsx'
 import Donnees from './pages/Donnees.jsx'
 import Essai from './pages/Essai.jsx'
 import Modele from './pages/Modele.jsx'
+import Modeles from './pages/Modeles.jsx'
 import Statistiques from './pages/Statistiques.jsx'
+import TableauDeBord from './pages/TableauDeBord.jsx'
 
 const Ctx = createContext(null)
 export const useApp = () => useContext(Ctx)
@@ -90,7 +91,8 @@ function useStore() {
 // ---------------------------------------------------------------- en-tête
 
 const NAV = [
-  ['', 'Bilan des modèles'],
+  ['', 'Tableau de bord'],
+  ['modeles', 'Modèles'],
   ['donnees', 'Données'],
   ['statistiques', 'Statistiques'],
   ['essai', 'Essai'],
@@ -126,7 +128,7 @@ function ApiStatus() {
           <label className="field">
             <span>Adresse de l'API</span>
             <input type="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder={DEFAULT_API} required />
-            <small>Lancez-la depuis la racine du dépôt : <code>uvicorn api.main:app</code></small>
+            <small>Lancez-la depuis la racine du dépôt : <code>make api</code></small>
           </label>
           {mode === 'online' && health && (
             <p className="muted">{health.rows} lignes · {health.models} modèle(s) au registre{health.has_dev ? ' · jeu dev disponible' : ''}</p>
@@ -141,23 +143,26 @@ function ApiStatus() {
   )
 }
 
-function Masthead({ page }) {
+function Sidebar({ page, models }) {
+  const actifs = models.filter((m) => m.active).length
   return (
-    <header className="masthead">
-      <div className="masthead-top">
-        <a className="wordmark" href={href()}>
-          <strong>Les Détectives du Grand Livre</strong>
-          <span>Rapport des modèles · exercice de décembre 2026</span>
-        </a>
-        <ApiStatus />
-      </div>
-      <hr className="masthead-rule" />
-      <nav className="sommaire" aria-label="Sommaire">
+    <aside className="sidebar">
+      <a className="wordmark" href={href()}>
+        <strong>Les Détectives du Grand Livre</strong>
+        <span>MLOps · exercice de décembre 2026</span>
+      </a>
+      <nav className="side-nav" aria-label="Navigation principale">
         {NAV.map(([key, label]) => (
-          <a key={key} href={href(key)} aria-current={(page === key || (key === '' && page === 'modeles')) ? 'page' : undefined}>{label}</a>
+          <a key={key} href={href(key)} aria-current={page === key ? 'page' : undefined}>
+            <span>{label}</span>
+            {key === 'modeles' && models.length > 0 && <span className="nav-count num">{actifs}/3 actifs</span>}
+          </a>
         ))}
       </nav>
-    </header>
+      <div className="side-foot">
+        <ApiStatus />
+      </div>
+    </aside>
   )
 }
 
@@ -176,22 +181,24 @@ export default function App() {
         <div className="btn-row"><button className="btn" onClick={() => store.connect()}>Réessayer</button></div>
       </section>
     )
-  } else if (route.page === 'modeles' && route.id) content = <Modele id={route.id} />
+  } else if (route.page === 'modeles' && route.id === 'nouveau') content = <Modeles key="train" train />
+  else if (route.page === 'modeles' && route.id) content = <Modele id={route.id} />
+  else if (route.page === 'modeles') content = <Modeles />
   else if (route.page === 'donnees') content = <Donnees id={route.id} />
   else if (route.page === 'statistiques') content = <Statistiques />
   else if (route.page === 'essai') content = <Essai />
-  else content = <Bilan />
+  else content = <TableauDeBord />
 
   useEffect(() => {
-    const titles = { donnees: 'Données', statistiques: 'Statistiques', essai: 'Essai', modeles: 'Modèle' }
-    document.title = `${titles[route.page] || 'Bilan des modèles'} · Les Détectives du Grand Livre`
+    const titles = { donnees: 'Données', statistiques: 'Statistiques', essai: 'Essai', modeles: 'Modèles' }
+    document.title = `${titles[route.page] || 'Tableau de bord'} · Les Détectives du Grand Livre`
   }, [route.page])
 
   return (
     <Ctx.Provider value={store}>
-      <div className="page">
-        <Masthead page={route.page} />
-        <main>{content}</main>
+      <div className="shell">
+        <Sidebar page={route.page} models={store.models} />
+        <main className="workspace">{content}</main>
       </div>
       {store.toast && <div className="toast" role="status">{store.toast}</div>}
     </Ctx.Provider>

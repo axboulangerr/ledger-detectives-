@@ -1,6 +1,6 @@
 """API du site MLOps Ledger Detectives.
 
-    uvicorn api.main:app --reload            # http://127.0.0.1:8000, documentation sur /docs
+    uvicorn ledger_detectives.api.main:app --reload   # http://127.0.0.1:8000, documentation sur /docs
 
 Sert aussi le site React construit (docs/) à la racine quand il existe.
 """
@@ -9,7 +9,6 @@ from __future__ import annotations
 import csv
 import io
 import os
-from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -17,10 +16,11 @@ from fastapi.responses import PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import stats as stats_mod
-from .data import PUBLIC_DATA, ROOT, TASKS, filter_rows, load_rows, local_available, summary
-from .models import KINDS, Registry, kinds_for
-from .scoring import ScoringError
+from ..analysis import stats as stats_mod
+from ..data.dataset import TASKS, filter_rows, load_rows, local_available, summary
+from ..evaluation.scoring import ScoringError
+from ..models.registry import KINDS, Registry, kinds_for
+from ..paths import MODELS, PUBLIC_DATA, ROOT, SITE
 
 app = FastAPI(title="Ledger Detectives — API MLOps", version="1.0.0",
               description="Données, statistiques et registre des modèles pour les trois phases.")
@@ -43,7 +43,7 @@ async def private_network(request: Request, call_next):
     return response
 
 
-registry = Registry(Path(os.environ.get("LEDGER_MODELS", ROOT / "models")))
+registry = Registry(MODELS)
 
 
 def rows_and_source():
@@ -199,7 +199,7 @@ def submission(model_id: str):
     path = PUBLIC_DATA / task.public_folder / name
     if not path.exists():
         raise HTTPException(409, f"Entrées de test absentes ({path.relative_to(ROOT)}) : "
-                                 "reconstruisez le bundle avec data/scripts/make_bundle.py.")
+                                 "reconstruisez le bundle avec `make bundle`.")
     with open(path, newline="", encoding="utf-8") as f:
         inputs = list(csv.DictReader(f))
     rows = [{"id": r["row_id"], "span": r.get("span_text", ""), "text": r.get("text", ""),
@@ -222,6 +222,5 @@ def submission(model_id: str):
 
 # ------------------------------------------------------------------ site construit
 
-SITE = ROOT / "docs"
 if (SITE / "index.html").exists() and (SITE / "assets").exists():
     app.mount("/", StaticFiles(directory=SITE, html=True), name="site")

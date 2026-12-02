@@ -2,7 +2,7 @@
 
 Deux sources possibles :
 - « public » : les 95 lignes d'entraînement publiées (data/public/train_rows.json) ;
-- « local »  : les CSV dérivés du classeur (data/v0.1/annotations_v0.1.csv + actors_v0.1.csv),
+- « local »  : les CSV dérivés du classeur (data/processed/annotations_v0.1.csv + actors_v0.1.csv),
   qui contiennent aussi dev et test. Ils ne sont jamais publiés.
 
 La variable d'environnement LEDGER_DATA choisit la source : auto (défaut : local si présent), public, local.
@@ -16,12 +16,9 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-PUBLIC_ROWS = ROOT / "data" / "public" / "train_rows.json"
-LOCAL_DIR = ROOT / "data" / "v0.1"
-LOCAL_ANN = LOCAL_DIR / "annotations_v0.1.csv"
-LOCAL_ACT = LOCAL_DIR / "actors_v0.1.csv"
-PUBLIC_DATA = ROOT / "competition" / "public_data"
+from ..paths import ACTORS as LOCAL_ACT
+from ..paths import ANNOTATIONS as LOCAL_ANN
+from ..paths import PUBLIC_DATA, PUBLIC_ROWS, ROOT  # noqa: F401  (réexportés pour l'API)
 
 
 @dataclass(frozen=True)
@@ -71,7 +68,7 @@ def _read_csv(path: Path) -> list[dict]:
 
 
 def rows_from_csv(ann: list[dict], act: list[dict]) -> list[dict]:
-    """Même construction que la visionneuse d'origine (viewer/index.html)."""
+    """Une ligne par passage annoté, avec ses spans d'acteurs (offsets dans `text`)."""
     spans: dict[str, list[list[int]]] = {}
     texts: dict[str, str] = {}
     for a in act:

@@ -153,7 +153,7 @@ export default function Modele({ id }) {
     return (
       <section className="section empty-state">
         <h3>Ce modèle n'est pas (ou plus) au registre.</h3>
-        <p><a href={href()}>Revenir au bilan des modèles</a></p>
+        <p><a href={href('modeles')}>Revenir au registre des modèles</a></p>
       </section>
     )
   }
@@ -175,8 +175,8 @@ export default function Modele({ id }) {
     <>
       <section className="section">
         <div className="model-head">
-          <p className="crumbs"><a href={href()}>Bilan des modèles</a> › Phase {task.n} · {task.title}</p>
-          <h1 style={{ fontSize: '2rem', fontWeight: 650, letterSpacing: '-0.015em', lineHeight: 1.1 }}>{nameOf(model.name)}</h1>
+          <p className="crumbs"><a href={href('modeles')}>Modèles</a> › Phase {task.n} · {task.title}</p>
+          <h1 className="page-title">{nameOf(model.name)}</h1>
           <p className="lede">{model.kind_title} · entraîné le {fmtWhen(model.created_at)} sur {fmtInt(model.train_rows)} lignes ({model.data_source === 'local' ? 'données locales' : 'données publiques'}) en {String(model.duration_s).replace('.', ',')} s.</p>
           <div className="model-status">
             {model.active ? <span className="actif-mark">Modèle actif de la phase {task.n}</span>

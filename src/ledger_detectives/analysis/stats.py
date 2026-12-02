@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections import Counter
 from statistics import mean, median
 
-from .data import TASKS, in_task, label_of
+from ..data.dataset import TASKS, in_task, label_of
 
 
 def _dist(values) -> list[dict]:

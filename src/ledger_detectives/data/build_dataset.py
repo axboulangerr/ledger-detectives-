@@ -1,10 +1,10 @@
 """Build the normalised pilot dataset (v0.1) from the raw ANR.xlsx workbook.
 
-Usage: python3 -I data/scripts/build_dataset.py data/v0.1
+Usage: python -m ledger_detectives.data.build_dataset [workbook] [out_dir]   (or: make dataset)
 
-Reads  <out>/raw/ANR.xlsx   (never modified)
-Writes <out>/annotations_v0.1.csv   every row: text, raw + normalised labels, flags, split
-       <out>/actors_v0.1.csv        one row per aligned actor-evidence span (phase 3)
+Reads  data/raw/ANR.xlsx   (never modified)
+Writes data/processed/annotations_v0.1.csv   every row: text, raw + normalised labels, flags, split
+       data/processed/actors_v0.1.csv        one row per aligned actor-evidence span (phase 3)
 
 One split is shared by all phases. Rows with the same document and span text are kept
 together so identical passages never straddle train and test.
@@ -17,6 +17,8 @@ from collections import Counter
 from pathlib import Path
 
 from openpyxl import load_workbook
+
+from ..paths import PROCESSED, RAW_WORKBOOK
 
 SKIP_SHEETS = {"annotation guideline"}
 MISSING = {"", "na", "n/a", "none", "nan", "implicite", "implicit"}
@@ -117,10 +119,13 @@ def split_ok(records):
     return True
 
 
-def main(out):
-    out = Path(out)
+def main(workbook=RAW_WORKBOOK, out=PROCESSED):
+    workbook, out = Path(workbook), Path(out)
+    if not workbook.exists():
+        sys.exit(f"classeur source absent : {workbook} (placez ANR.xlsx dans data/raw/)")
+    out.mkdir(parents=True, exist_ok=True)
     records = []
-    for sheet, n, d, span in read_rows(out / "raw" / "ANR.xlsx"):
+    for sheet, n, d, span in read_rows(workbook):
         date = d.get("DOC_DATE", "")[:10]
         doc = DOC_FIX_BY_DATE.get(date, d.get("DOC_ID", ""))
         stance_raw, rel_raw, seg = d.get("STANCE_PROFIT", ""), d.get("REL_TYPE", ""), d.get("SEG_TYPE", "")
@@ -192,4 +197,4 @@ def main(out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:3])

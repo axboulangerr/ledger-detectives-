@@ -7,8 +7,8 @@ os.environ["LEDGER_DATA"] = "public"
 
 from fastapi.testclient import TestClient  # noqa: E402
 
-from api.export_static import main as export_static  # noqa: E402
-from api.main import app  # noqa: E402
+from ledger_detectives.data.export_static import main as export_static  # noqa: E402
+from ledger_detectives.api.main import app  # noqa: E402
 
 client = TestClient(app)
 

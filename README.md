@@ -1,97 +1,91 @@
-# Ledger Detectives
+# Les Détectives du Grand Livre (Ledger Detectives)
 
-A three-phase student competition on French business texts (shareholder meetings and press, 1907-1950), hosted on [Codabench](https://www.codabench.org/competitions/18766/) (open 1-10 December 2026; students choose which phases to do). The passages come from a research annotation project.
+Compétition étudiante en trois phases sur des textes d'affaires français (assemblées générales d'actionnaires et presse, 1907-1950),
+hébergée sur [Codabench](https://www.codabench.org/competitions/18766/). Ce dépôt contient la construction des données,
+le bundle Codabench, et un tableau de bord MLOps (site React + API Python) pour gérer les modèles de chaque phase.
 
-| Phase | Task | Metric |
+| Phase | Tâche | Métrique |
 |---|---|---|
-| 1 | Cause or caused-by (`CAUSES` / `IS_CAUSED_BY`) | macro-F1 |
-| 2 | Profit stance (`LEGITIMATE` / `NA`) | macro-F1 |
-| 3 | Actor evidence spans (character offsets) | span F1 (IoU >= 0.5) |
+| 1 | Relation causale (`CAUSES` / `IS_CAUSED_BY`) | macro-F1 |
+| 2 | Stance sur le profit (`LEGITIMATE` / `NA`) | macro-F1 |
+| 3 | Spans d'acteurs (offsets de caractères) | F1 de span (IoU ≥ 0,5) |
 
-The competition itself is in French.
-
-## Repository layout
+## Organisation du dépôt
 
 ```
-competition/   Codabench bundle (competition.yaml, pages, scoring programs, starting kit)
-data/          data processing: scripts that build the dataset and the bundle
-viewer/        HTML browser for the data and annotations (index.html loads your local CSV files)
-docs/          student guide (LaTeX / Overleaf), public data site (docs/index.html)
+data/
+  raw/                 classeur source ANR.xlsx (non versionné)
+  processed/           tables normalisées produites par `make dataset` (non versionnées)
+  public/              95 lignes d'entraînement publiables (train_rows.json)
+  README.md            dictionnaire des données
+src/ledger_detectives/ paquet Python
+  paths.py             tous les chemins du projet
+  data/                chargement (dataset), construction (build_dataset), bundle Codabench (make_bundle), export du site
+  analysis/            statistiques descriptives
+  evaluation/          appel des programmes de score officiels
+  models/              familles de modèles, entraînement, évaluation, registre
+  api/                 API FastAPI (sert aussi le site construit)
+competition/           bundle Codabench : pages, programmes de score, kit de démarrage (structure imposée par Codabench)
+web/                   tableau de bord React (Vite), construit dans docs/
+docs/                  site publié sur GitHub Pages, guide étudiant (LaTeX + PDF), slides
+notebooks/             exploration des données
+references/            PRODUCT.md (produit) et DESIGN.md (système visuel du site)
+scripts/               utilitaires ponctuels (logo de la compétition)
+tests/                 tests de l'API et du paquet
+models/                registre local des modèles entraînés (non versionné)
 ```
 
-## What is not in this repository
+## Démarrage
 
-The corpus data, the derived tables and the hidden test labels are **not** committed (see `.gitignore`):
-`data/v0.1/`, `competition/public_data/`, `competition/tasks/*/input_data/`, `competition/tasks/*/reference_data/`,
-and the generated `viewer/viewer-local.html` (embeds all rows). Keeping them out stops participants from reading the test answers here.
-The code is complete: with the source workbook you can rebuild everything.
-
-## Rebuilding
-
-Needs Python 3.10+ with `openpyxl` and `Pillow` (logo only); the baselines also need `pandas` and `scikit-learn`.
+Python 3.10+ et Node 20.
 
 ```sh
-# 1. place the source workbook at data/v0.1/raw/ANR.xlsx
-python3 -I data/scripts/build_dataset.py data/v0.1   # normalised tables + split
-python3 -I data/scripts/make_bundle.py               # competition files + dist/bundle.zip
-python3 -I viewer/make_viewer.py                     # optional: viewer/viewer-local.html
-python3 -I data/scripts/make_logo.py                 # optional: competition/logo.png
+make install        # .venv, paquet Python (API + outils de données), dépendances du front
+make api            # API + tableau de bord sur http://127.0.0.1:8000 (documentation de l'API : /docs)
+make test           # tests
+make help           # toutes les commandes
 ```
 
-Then upload `dist/bundle.zip` in Codabench (Benchmarks > Management > Upload).
+Pour développer le front avec rechargement à chaud : `make static` puis `npm --prefix web run dev` (http://localhost:5173, qui se connecte à l'API locale).
 
-## Site MLOps (React + API Python)
+## Le tableau de bord
 
-Le site `docs/` (React, sources dans `web/`) présente le bilan des modèles de chaque phase, le registre des modèles,
-les données annotées et leurs statistiques. Sur GitHub Pages il fonctionne seul avec les 95 lignes d'entraînement publiques ;
-quand l'API tourne, il s'y connecte et permet d'entraîner, d'évaluer, de comparer et de promouvoir des modèles.
+- **Tableau de bord** : modèle actif et score de chaque phase, alerte quand un modèle du registre fait mieux, derniers entraînements, état des données.
+- **Modèles** : registre complet ; entraîner (5 familles, dont les baselines officielles), comparer à l'actif, promouvoir, supprimer, télécharger un fichier de soumission.
+- **Données** : passages d'archive filtrables, avec étiquettes, spans d'acteurs et prédictions des modèles actifs.
+- **Statistiques** et **Essai** (prédire avec le modèle actif d'une phase).
+
+Chaque score vient du programme de score officiel (`competition/tasks/*/scoring_program/score.py`) : sur le jeu dev quand
+`data/processed/` existe, sinon en validation croisée à 5 plis sur les lignes d'entraînement publiques.
+Sur GitHub Pages (Settings → Pages → branche `main`, dossier `/docs`), le site fonctionne seul avec les données publiques ;
+la gestion des modèles demande l'API locale (Chrome accepte qu'une page publique l'appelle ; Safari non).
+
+## Reconstruire les données et le bundle Codabench
 
 ```sh
-# API (Python 3.10+) : données, statistiques, registre des modèles ; sert aussi le site construit
-python3 -m venv .venv && .venv/bin/pip install -r requirements-api.txt
-.venv/bin/uvicorn api.main:app            # http://127.0.0.1:8000 (site), /docs (documentation de l'API)
-
-# Front (Node 20) : développement et build vers docs/
-cd web && npm install
-npm run data                              # exporte les lignes publiques dans web/public/data
-npm run dev                               # http://localhost:5173
-npm run build                             # écrit docs/index.html, docs/assets, docs/data
-
-# Tests de l'API
-.venv/bin/pip install -r requirements-dev.txt && .venv/bin/python -m pytest -q
+# déposer le classeur source dans data/raw/ANR.xlsx
+make dataset        # data/processed/annotations_v0.1.csv + actors_v0.1.csv (split partagé par les trois phases)
+make bundle         # fichiers des phases dans competition/ + dist/bundle.zip
+make web            # export des lignes publiques + build du site dans docs/
 ```
 
-- **Évaluation** : chaque modèle est scoré par le programme de score officiel (`competition/tasks/*/scoring_program/score.py`),
-  sur le jeu dev s'il est présent en local, sinon en validation croisée à 5 plis sur l'entraînement public.
-- **Registre** : `models/` (non versionné) ; un seul modèle actif par phase, le premier entraîné l'est d'office.
-- **Données** : `LEDGER_DATA=auto|public|local` (auto : les CSV de `data/v0.1/` s'ils existent). L'export statique
-  (`python -m api.export_static`) n'écrit que les lignes d'entraînement publiques, quelle que soit la source.
-- **Principales routes** : `GET /api/rows`, `GET /api/stats`, `GET /api/tasks`, `GET|POST /api/models`,
-  `POST /api/models/{id}/promote`, `DELETE /api/models/{id}`, `POST /api/tasks/{phase}/predict`,
-  `GET /api/models/{id}/submission` (fichier de soumission, si `competition/public_data` existe).
-- **Depuis le site public** : l'indicateur en haut à droite permet de saisir l'adresse de l'API locale. Chrome l'accepte ;
-  Safari bloque les appels d'une page https vers `http://127.0.0.1` : utilisez alors le site servi par l'API.
+Téléverser ensuite `dist/bundle.zip` dans Codabench (Benchmarks > Management > Upload).
+`LEDGER_DATA=auto|public|local` choisit la source de l'API (auto : `data/processed/` si présent). L'export du site
+n'écrit jamais que les lignes d'entraînement publiques.
 
-## Viewer
+## Ce qui n'est pas versionné
 
-**Website:** `docs/index.html` is a public GitHub Pages site (Settings → Pages → branch `main`, folder `/docs`) with the training rows only, at https://emanuelaboros.github.io/ledger-detectives/. Dev and test rows and labels are not on it; the source sheet and row are removed. Some training rows include neighbouring text as context, so passages that also appear as test inputs can be visible there; their labels are not.
+Le corpus, les tables dérivées et les étiquettes de test cachées (`data/raw/`, `data/processed/`, `competition/public_data/`,
+`competition/tasks/*/input_data/`, `competition/tasks/*/reference_data/`) ne sont pas dans ce dépôt, pour que les participants
+ne puissent pas y lire les réponses. Avec le classeur source, tout se reconstruit.
 
-Open `viewer/index.html` in a browser and select `data/v0.1/annotations_v0.1.csv` and `data/v0.1/actors_v0.1.csv`; nothing is uploaded anywhere. `make_viewer.py` also writes `viewer/viewer-local.html` with the data embedded (gitignored).
+## Si Codabench est indisponible
 
-## Scoring and baselines
-
-Each phase has a standard-library scorer in `competition/tasks/*/scoring_program/score.py`.
-`competition/starting_kit/baselines.py` has one baseline per phase.
-
-## If Codabench is unavailable
-
-Everything students need is in this repository except the hidden test labels:
-
-- **Training data:** browse it at https://emanuelaboros.github.io/ledger-detectives/. The labelled train/dev files are in the competition bundle's `public_data/` (shared with students).
-- **Baselines:** `python3 -I competition/starting_kit/baselines.py phase1|phase2|phase3 <public_data> predictions_phaseN.csv`.
-- **Local scoring on the dev set:** `python3 -I competition/starting_kit/evaluate_dev.py phaseN <your_dev_predictions.csv> <public_data>` runs the same scoring program as Codabench on the dev labels. Predictions must cover the dev rows (`dev.csv`, or `dev_texts.csv` for phase 3), with the same columns as a submission.
-- **Test predictions:** if the site stays down, students send `predictions_phase1.csv`, `predictions_phase2.csv` and/or `predictions_phase3.csv` to the instructor, who scores them with the scoring programs in `competition/tasks/*/scoring_program/` against the hidden labels.
+- **Baselines** : `python competition/starting_kit/baselines.py phase1|phase2|phase3 <public_data> predictions_phaseN.csv`.
+- **Score local sur le jeu dev** : `python competition/starting_kit/evaluate_dev.py phaseN <predictions_dev.csv> <public_data>`
+  lance le même programme de score que Codabench.
+- **Prédictions de test** : les envoyer à l'enseignant, qui les note avec `competition/tasks/*/scoring_program/` sur les étiquettes cachées.
 
 ## Licence
 
-MIT, see `LICENSE`. The licence covers the code only; the corpus and its annotations are not included and are not covered by it.
+MIT, voir `LICENSE`. La licence couvre le code ; le corpus et ses annotations ne sont pas inclus et n'en relèvent pas.
