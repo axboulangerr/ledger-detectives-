@@ -35,7 +35,7 @@ from .data import DATA, ROOT, TASKS, Task, label, rows_for
 OUT = ROOT / "reports"
 MODELS = {"phase1": phase1.build_model, "phase2": phase2.build_model, "phase3": phase3.build_model}
 # Phase 1 : deux pistes. "nli" affine mDeBERTa-v3-XNLI ; "llm" interroge un LLM local via Ollama,
-# sans entraînement (voir src/llm.py et le banc d'essai src/benchmark_phase1.py).
+# sans entraînement (voir src/llm.py).
 PHASE1_FAMILIES = ("nli", "llm")
 CAPITALIZED = re.compile(r"\b[A-ZÉÈ][\w'’-]+(?:\s+(?:de|du|des|la|le|d')?\s*[A-ZÉÈ][\w'’-]+)*")
 
