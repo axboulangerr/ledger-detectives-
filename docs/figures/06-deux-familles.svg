@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="472" viewBox="0 0 880 472" style="color:#13171d;background:#fff;--panel:#fff;--ink:#13171d;--muted:#5d6672;--rule:#e2dfd8;font-family:&quot;IBM Plex Sans&quot;,system-ui,sans-serif" role="img" aria-label="La phase 1 demande de raisonner sur le texte, et le LLM y gagne largement ; les phases 2 et 3 demandent de reproduire une convention d'annotation, et le modèle entraîné y gagne. Les scores de chaque phase sont comparés en barres.">
+<defs>
+  <linearGradient id="f6g" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0d8176" stop-opacity=".16"/>
+    <stop offset="1" stop-color="#0d8176" stop-opacity=".03"/></linearGradient>
+  <linearGradient id="f6a" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#b97309" stop-opacity=".16"/>
+    <stop offset="1" stop-color="#b97309" stop-opacity=".03"/></linearGradient>
+</defs>
+
+<!-- les deux familles -->
+<rect x="22" y="20" width="404" height="186" rx="14" fill="url(#f6g)" stroke="#0d8176" stroke-opacity=".45"/>
+<text x="48" y="54" font-size="11.5" font-weight="600" fill="#0d8176" letter-spacing=".08em">RAISONNER SUR LE TEXTE</text>
+<text x="48" y="86" font-size="19" font-weight="600">Phase 1 · direction causale</text>
+<text x="48" y="114" font-size="12.5" fill="#5d6672">« dans quel sens va la causalité ? »</text>
+<text x="48" y="144" font-size="12.5">La réponse est dans la logique de la phrase.</text>
+<text x="48" y="164" font-size="12.5">Un lecteur attentif la trouve sans avoir vu le corpus.</text>
+<text x="48" y="190" font-size="13" font-weight="600" fill="#0d8176">le LLM gagne largement</text>
+
+<rect x="454" y="20" width="404" height="186" rx="14" fill="url(#f6a)" stroke="#b97309" stroke-opacity=".45"/>
+<text x="480" y="54" font-size="11.5" font-weight="600" fill="#b97309" letter-spacing=".08em">REPRODUIRE UNE CONVENTION</text>
+<text x="480" y="86" font-size="19" font-weight="600">Phases 2 et 3</text>
+<text x="480" y="114" font-size="12.5" fill="#5d6672">« qu'ont décidé les annotateurs ? »</text>
+<text x="480" y="144" font-size="12.5">Où s'arrête un plaidoyer, quel acteur mérite d'être</text>
+<text x="480" y="164" font-size="12.5">marqué : des choix humains, lisibles dans les données.</text>
+<text x="480" y="190" font-size="13" font-weight="600" fill="#b97309">le modèle entraîné gagne</text>
+
+<line x1="22" y1="238" x2="858" y2="238" stroke="currentColor" stroke-opacity=".14"/>
+
+<!-- légende -->
+<text x="22" y="272" font-size="11.5" font-weight="600" fill="#5d6672" letter-spacing=".08em">LES SCORES, EN VALIDATION CROISÉE GROUPÉE</text>
+<rect x="640" y="262" width="12" height="11" rx="3" fill="#5d6672" fill-opacity=".45"/>
+<text x="658" y="272" font-size="11.5" fill="#5d6672">modèle entraîné</text>
+<rect x="762" y="262" width="12" height="11" rx="3" fill="#0d8176" fill-opacity=".75"/>
+<text x="780" y="272" font-size="11.5" fill="#5d6672">LLM local</text>
+
+<!-- phase 1 -->
+<text x="22" y="312" font-size="13.5" font-weight="600">Phase 1 · direction causale</text>
+<text x="22" y="330" font-size="11.5" fill="#5d6672">macro-F1 · qwen3:14b, symétrie + contexte</text>
+<rect x="300" y="300" width="340" height="13" rx="4" fill="#e2dfd8" fill-opacity=".5"/>
+<rect x="300" y="300" width="135" height="13" rx="4" fill="#5d6672" fill-opacity=".45"/>
+<text x="648" y="311" font-size="12" font-family="ui-monospace,monospace" fill="#5d6672">0,397</text>
+<text x="700" y="311" font-size="11.5" fill="#5d6672">base TF-IDF</text>
+<rect x="300" y="319" width="340" height="13" rx="4" fill="#e2dfd8" fill-opacity=".5"/>
+<rect x="300" y="319" width="293" height="13" rx="4" fill="#0d8176" fill-opacity=".8"/>
+<text x="648" y="330" font-size="12" font-family="ui-monospace,monospace" fill="#0d8176">0,862</text>
+<text x="700" y="330" font-size="11.5" font-weight="600" fill="#0d8176">+0,465</text>
+
+<!-- phase 2 -->
+<text x="22" y="372" font-size="13.5" font-weight="600">Phase 2 · stance sur le profit</text>
+<text x="22" y="390" font-size="11.5" fill="#5d6672">macro-F1 · suites de 3 à 5 caractères</text>
+<rect x="300" y="360" width="340" height="13" rx="4" fill="#e2dfd8" fill-opacity=".5"/>
+<rect x="300" y="360" width="287" height="13" rx="4" fill="#5d6672" fill-opacity=".6"/>
+<text x="648" y="371" font-size="12" font-family="ui-monospace,monospace" fill="#13171d">0,843</text>
+<rect x="300" y="379" width="340" height="13" rx="4" fill="#e2dfd8" fill-opacity=".5"/>
+<rect x="300" y="379" width="265" height="13" rx="4" fill="#0d8176" fill-opacity=".45"/>
+<text x="648" y="390" font-size="12" font-family="ui-monospace,monospace" fill="#5d6672">0,780</text>
+<text x="700" y="390" font-size="11.5" fill="#c0493f">&#8722;0,063</text>
+
+<!-- phase 3 -->
+<text x="22" y="432" font-size="13.5" font-weight="600">Phase 3 · spans d'acteurs</text>
+<text x="22" y="450" font-size="11.5" fill="#5d6672">F1 de span · candidats puis classement</text>
+<rect x="300" y="420" width="340" height="13" rx="4" fill="#e2dfd8" fill-opacity=".5"/>
+<rect x="300" y="420" width="80" height="13" rx="4" fill="#5d6672" fill-opacity=".6"/>
+<text x="648" y="431" font-size="12" font-family="ui-monospace,monospace" fill="#13171d">0,235</text>
+<rect x="300" y="439" width="340" height="13" rx="4" fill="#e2dfd8" fill-opacity=".5"/>
+<rect x="300" y="439" width="53" height="13" rx="4" fill="#0d8176" fill-opacity=".45"/>
+<text x="648" y="450" font-size="12" font-family="ui-monospace,monospace" fill="#5d6672">0,155</text>
+<text x="700" y="450" font-size="11.5" fill="#c0493f">&#8722;0,080</text>
+</svg>

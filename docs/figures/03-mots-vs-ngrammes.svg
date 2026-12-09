@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="404" viewBox="0 0 880 404" style="color:#13171d;background:#fff;--panel:#fff;--ink:#13171d;--muted:#5d6672;--rule:#e2dfd8;font-family:&quot;IBM Plex Sans&quot;,system-ui,sans-serif" role="img" aria-label="Un mot coupé par l'OCR ne partage aucun trait avec sa forme correcte quand on découpe en mots, mais partage cinq suites de caractères sur six. À réglages égaux, le macro-F1 passe de 0,823 à 0,843.">
+<defs>
+  <linearGradient id="f3bad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#c0493f" stop-opacity=".12"/>
+    <stop offset="1" stop-color="#c0493f" stop-opacity=".03"/></linearGradient>
+  <linearGradient id="f3good" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0d8176" stop-opacity=".13"/>
+    <stop offset="1" stop-color="#0d8176" stop-opacity=".03"/></linearGradient>
+  <filter id="f3sh" x="-20%" y="-20%" width="140%" height="160%">
+    <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#121820" flood-opacity=".11"/></filter>
+  <marker id="f3g" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1,1 L11,6 L1,11 z" fill="#0d8176"/></marker>
+</defs>
+
+<!-- le même mot, deux graphies -->
+<text x="22" y="38" font-size="11.5" font-weight="600" fill="#5d6672" letter-spacing=".08em">LE MÊME MOT, DEUX FOIS DANS LE CORPUS</text>
+<rect x="22" y="52" width="196" height="46" rx="9" fill="#fff" stroke="currentColor" stroke-opacity=".3" filter="url(#f3sh)"/>
+<text x="120" y="81" text-anchor="middle" font-size="16" font-family="ui-monospace,monospace">bénéfices</text>
+<rect x="232" y="52" width="196" height="46" rx="9" fill="#fff" stroke="currentColor" stroke-opacity=".3" filter="url(#f3sh)"/>
+<text x="330" y="81" text-anchor="middle" font-size="16" font-family="ui-monospace,monospace">béné-fices</text>
+<text x="446" y="72" font-size="12.5" fill="#5d6672">césure de fin de ligne,</text>
+<text x="446" y="90" font-size="12.5" fill="#5d6672">conservée par l'OCR</text>
+
+<!-- découpage en mots -->
+<text x="22" y="140" font-size="11.5" font-weight="600" fill="#c0493f" letter-spacing=".08em">DÉCOUPAGE EN MOTS</text>
+<rect x="22" y="152" width="406" height="128" rx="12" fill="url(#f3bad)" stroke="#c0493f" stroke-opacity=".4"/>
+<rect x="44" y="176" width="150" height="34" rx="7" fill="#fff" stroke="#c0493f" stroke-opacity=".35"/>
+<text x="119" y="199" text-anchor="middle" font-size="13" font-family="ui-monospace,monospace">bénéfices</text>
+<rect x="222" y="176" width="88" height="34" rx="7" fill="#fff" stroke="#c0493f" stroke-opacity=".35"/>
+<text x="266" y="199" text-anchor="middle" font-size="13" font-family="ui-monospace,monospace">béné</text>
+<rect x="320" y="176" width="88" height="34" rx="7" fill="#fff" stroke="#c0493f" stroke-opacity=".35"/>
+<text x="364" y="199" text-anchor="middle" font-size="13" font-family="ui-monospace,monospace">fices</text>
+<text x="44" y="242" font-size="13" font-weight="600" fill="#c0493f">0 trait sur 3 en commun</text>
+<text x="44" y="262" font-size="11.5" fill="#5d6672">pour le modèle, deux mots étrangers l'un à l'autre</text>
+
+<!-- découpage en n-grammes -->
+<text x="452" y="140" font-size="11.5" font-weight="600" fill="#0d8176" letter-spacing=".08em">DÉCOUPAGE EN SUITES DE 3 À 5 CARACTÈRES</text>
+<rect x="452" y="152" width="406" height="128" rx="12" fill="url(#f3good)" stroke="#0d8176" stroke-opacity=".4"/>
+<rect x="472" y="176" width="58" height="34" rx="7" fill="#0d8176" fill-opacity=".3" stroke="#0d8176" stroke-opacity=".5"/>
+<text x="501" y="199" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace">bén</text>
+<rect x="536" y="176" width="58" height="34" rx="7" fill="#0d8176" fill-opacity=".3" stroke="#0d8176" stroke-opacity=".5"/>
+<text x="565" y="199" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace">éné</text>
+<rect x="600" y="176" width="58" height="34" rx="7" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 3"/>
+<text x="629" y="199" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#5d6672">néf</text>
+<rect x="664" y="176" width="58" height="34" rx="7" fill="#0d8176" fill-opacity=".3" stroke="#0d8176" stroke-opacity=".5"/>
+<text x="693" y="199" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace">fic</text>
+<rect x="728" y="176" width="58" height="34" rx="7" fill="#0d8176" fill-opacity=".3" stroke="#0d8176" stroke-opacity=".5"/>
+<text x="757" y="199" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace">ice</text>
+<rect x="792" y="176" width="48" height="34" rx="7" fill="#0d8176" fill-opacity=".3" stroke="#0d8176" stroke-opacity=".5"/>
+<text x="816" y="199" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace">ces</text>
+<text x="472" y="242" font-size="13" font-weight="600" fill="#0d8176">5 suites sur 6 restent partagées</text>
+<text x="472" y="262" font-size="11.5" fill="#5d6672">seule celle qui chevauche la césure est perdue</text>
+
+<!-- le gain -->
+<line x1="22" y1="312" x2="858" y2="312" stroke="currentColor" stroke-opacity=".14"/>
+<text x="22" y="344" font-size="12.5" fill="#5d6672">Phase 2, à réglages égaux :</text>
+<text x="176" y="348" font-size="19" font-family="ui-monospace,monospace" fill="#5d6672">0,823</text>
+<line x1="240" y1="342" x2="272" y2="342" stroke="#0d8176" stroke-opacity=".6" marker-end="url(#f3g)"/>
+<text x="280" y="348" font-size="19" font-family="ui-monospace,monospace" fill="#0d8176">0,843</text>
+<text x="352" y="348" font-size="12.5" fill="#5d6672">macro-F1, en ne changeant que la façon de découper le texte</text>
+<text x="22" y="378" font-size="12.5" fill="#5d6672">Depuis la base officielle, qui découpe en mots et ignore le contexte : <tspan font-family="ui-monospace,monospace">0,626</tspan> → <tspan font-family="ui-monospace,monospace" fill="#0d8176">0,843</tspan>, soit <tspan font-weight="600" fill="#0d8176">+0,217</tspan>.</text>
+</svg>
