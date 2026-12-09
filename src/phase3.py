@@ -45,12 +45,23 @@ _nlp = None
 _docs: dict[str, object] = {}
 
 
-def spacy_available() -> bool:
+def why_unavailable() -> str | None:
+    """Ce qui manque pour analyser le texte, ou None si tout est là.
+
+    spaCy importe sa CLI au chargement : il manque parfois une de ses dépendances (click…) et non le
+    modèle français. Distinguer les deux évite d'envoyer retélécharger un modèle déjà présent.
+    """
     try:
         import spacy
-        return spacy.util.is_package(SPACY_MODEL)
-    except ImportError:
-        return False
+    except ImportError as exc:
+        return f"spaCy ou une de ses dépendances est absent ({exc.name}) : pip install -e ."
+    if not spacy.util.is_package(SPACY_MODEL):
+        return f"le modèle français de spaCy est absent : python -m spacy download {SPACY_MODEL}"
+    return None
+
+
+def spacy_available() -> bool:
+    return why_unavailable() is None
 
 
 def _parse(text: str):
@@ -58,9 +69,9 @@ def _parse(text: str):
     with _lock:
         if text not in _docs:
             if _nlp is None:
-                if not spacy_available():
-                    raise RuntimeError("Ce modèle demande spaCy et son modèle français : pip install -e . "
-                                       f"puis python -m spacy download {SPACY_MODEL}")
+                manque = why_unavailable()
+                if manque:
+                    raise RuntimeError(f"Ce modèle demande spaCy et son modèle français : {manque}")
                 import spacy
                 _nlp = spacy.load(SPACY_MODEL)
             _docs[text] = _nlp(text)

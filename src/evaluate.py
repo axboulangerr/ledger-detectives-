@@ -1,7 +1,8 @@
 """Entraîne, évalue sur le dev et prédit le test pour chaque phase.
 
-    python -m src.evaluate                  # les trois phases
-    python -m src.evaluate --phase phase2   # une seule phase
+    python -m src.evaluate                       # les trois phases
+    python -m src.evaluate --phase phase2        # une seule phase
+    python -m src.evaluate --phase phase1 --phase1 llm   # phase 1 par le LLM local plutôt que mDeBERTa
 
 Pour chaque phase : le modèle et la baseline officielle sont appris sur le train, leurs prédictions dev sont
 écrites au format de soumission puis notées par src/evaluate_dev.py (qui lance le scorer officiel de
@@ -33,6 +34,9 @@ from .data import DATA, ROOT, TASKS, Task, label, rows_for
 
 OUT = ROOT / "reports"
 MODELS = {"phase1": phase1.build_model, "phase2": phase2.build_model, "phase3": phase3.build_model}
+# Phase 1 : deux pistes. "nli" affine mDeBERTa-v3-XNLI ; "llm" interroge un LLM local via Ollama,
+# sans entraînement (voir src/llm.py et le banc d'essai src/benchmark_phase1.py).
+PHASE1_FAMILIES = ("nli", "llm")
 CAPITALIZED = re.compile(r"\b[A-ZÉÈ][\w'’-]+(?:\s+(?:de|du|des|la|le|d')?\s*[A-ZÉÈ][\w'’-]+)*")
 
 
@@ -115,12 +119,16 @@ def write_details(task: Task, rows, preds, path: Path) -> None:
                [[r["id"], label(task, r), p, int(label(task, r) == p), r["span"][:300]] for r, p in zip(rows, preds)])
 
 
-def run(phases, out: Path = OUT) -> list[dict]:
+def run(phases, out: Path = OUT, phase1_family: str = "nli") -> list[dict]:
+    models = dict(MODELS)
+    if phase1_family == "llm":
+        from .llm import build_model as llm_model  # importé à la demande : exige Ollama
+        models["phase1"] = llm_model
     results = []
     for key in phases:
         task = TASKS[key]
         train, dev, test = (rows_for(task, s) for s in ("train", "dev", "test"))
-        for name, make in (("baseline officielle", lambda: Baseline(task)), ("modèle", MODELS[key])):
+        for name, make in (("baseline officielle", lambda: Baseline(task)), ("modèle", models[key])):
             preds = fit(task, make(), train).predict(dev)
             pred_path = out / "dev" / f"{key}_{'modele' if name == 'modèle' else 'baseline'}_predictions.csv"
             write_submission(task, dev, preds, pred_path)
@@ -130,7 +138,7 @@ def run(phases, out: Path = OUT) -> list[dict]:
             print(f"{key}  {name:20} {task.metric} = {scores[task.metric]:.3f}  (dev, {len(dev)} lignes)", flush=True)
             if name == "modèle":
                 write_details(task, dev, preds, out / "dev" / f"{key}_details.csv")
-        final = fit(task, MODELS[key](), train + dev)
+        final = fit(task, models[key](), train + dev)
         write_submission(task, test, final.predict(test), out / "submission" / f"predictions_{key}.csv")
     metrics = sorted({k for r in results for k in r} - {"phase", "modele", "score"})
     _write(out / "dev_scores.csv", ["phase", "modele", "score"] + metrics,
@@ -143,8 +151,10 @@ def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description="Entraîne, évalue sur le dev et prédit le test.")
     ap.add_argument("--phase", choices=list(TASKS), action="append", help="phase(s) à traiter (défaut : toutes)")
     ap.add_argument("--out", type=Path, default=OUT, help="dossier de sortie (défaut : reports/)")
+    ap.add_argument("--phase1", choices=PHASE1_FAMILIES, default="nli",
+                    help="modèle de la phase 1 : nli (mDeBERTa affiné) ou llm (LLM local via Ollama)")
     args = ap.parse_args(argv)
-    run(args.phase or list(TASKS), args.out)
+    run(args.phase or list(TASKS), args.out, args.phase1)
 
 
 if __name__ == "__main__":
