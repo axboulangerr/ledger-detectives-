@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-label="Phase 3 sur le dev : nature des spans prédits et des spans annotés, et rappel selon que le texte est propre à une ligne ou partagé par plusieurs.">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="28" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">A · Que deviennent les spans ? (IoU = recouvrement intersection / union)</text>
+<text x="188" y="67" font-size="12" fill="#666666" text-anchor="end" font-weight="normal">spans prédits (81)</text>
+<rect x="200.0" y="54.0" width="101.7" height="20.0" rx="2" fill="#257de0"/>
+<text x="250.85185185185185" y="68" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">15</text>
+<rect x="303.7" y="54.0" width="81.0" height="20.0" rx="2" fill="#00b894"/>
+<text x="344.18518518518516" y="68" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">12</text>
+<rect x="386.7" y="54.0" width="371.3" height="20.0" rx="2" fill="#f47230"/>
+<text x="572.3333333333333" y="68" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">54</text>
+<text x="188" y="107" font-size="12" fill="#666666" text-anchor="end" font-weight="normal">spans annotés (43)</text>
+<rect x="200.0" y="94.0" width="180.3" height="20.0" rx="2" fill="#257de0"/>
+<text x="290.16279069767444" y="108" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">14</text>
+<rect x="382.3" y="94.0" width="89.2" height="20.0" rx="2" fill="#00b894"/>
+<text x="426.90697674418607" y="108" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">7</text>
+<rect x="473.5" y="94.0" width="284.5" height="20.0" rx="2" fill="#f47230"/>
+<text x="615.7441860465117" y="108" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">22</text>
+<rect x="200.0" y="132.0" width="12.0" height="12.0" rx="2" fill="#257de0"/>
+<text x="218" y="142" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">IoU ≥ 0,5</text>
+<rect x="293.0" y="132.0" width="12.0" height="12.0" rx="2" fill="#00b894"/>
+<text x="311" y="142" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">chevauche, IoU &lt; 0,5</text>
+<rect x="463.0" y="132.0" width="12.0" height="12.0" rx="2" fill="#f47230"/>
+<text x="481" y="142" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">aucun chevauchement</text>
+<text x="20" y="190" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">B · Rappel selon que le texte est partagé par plusieurs lignes</text>
+<text x="320" y="222" font-size="12" fill="#666666" text-anchor="end" font-weight="normal">texte propre à une ligne (10 lignes)</text>
+<rect x="332.0" y="209.0" width="213.3" height="18.0" rx="3" fill="#257de0"/>
+<text x="553.3333333333334" y="222" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">0,53 (8/15 spans retrouvés)</text>
+<text x="320" y="256" font-size="12" fill="#666666" text-anchor="end" font-weight="normal">texte partagé (18 lignes, 6 textes)</text>
+<rect x="332.0" y="243.0" width="85.7" height="18.0" rx="3" fill="#f47230"/>
+<text x="425.7142857142857" y="256" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">0,21 (6/28 spans retrouvés)</text>
+<text x="20" y="300" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">Un même texte reçoit toujours les mêmes spans prédits, alors que chaque ligne qui le partage a ses propres spans annotés.</text>
+</svg>

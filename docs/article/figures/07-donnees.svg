@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="412" viewBox="0 0 880 412" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-label="Effectifs train, dev et test de chaque phase, et répartition des classes ; le test n'a pas d'étiquettes publiques.">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="34" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">Phase 1 · direction causale (passages)</text>
+<rect x="500.0" y="24.0" width="12.0" height="12.0" rx="2" fill="#257de0"/>
+<text x="518" y="34" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">CAUSES</text>
+<rect x="572.0" y="24.0" width="12.0" height="12.0" rx="2" fill="#f47230"/>
+<text x="590" y="34" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">IS_CAUSED_BY</text>
+<rect x="686.0" y="24.0" width="12.0" height="12.0" rx="2" fill="#e2dfd8"/>
+<text x="704" y="34" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">sans étiquette</text>
+<text x="78" y="64" font-size="12" fill="#666666" text-anchor="end" font-weight="normal">train</text>
+<rect x="90.0" y="52.0" width="292.0" height="18.0" rx="2" fill="#257de0"/>
+<text x="236.0" y="65" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">42</text>
+<rect x="384.0" y="52.0" width="117.0" height="18.0" rx="2" fill="#f47230"/>
+<text x="442.5" y="65" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">17</text>
+<text x="511.0" y="65" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">59 · classe majoritaire 71 %</text>
+<text x="78" y="90" font-size="12" fill="#666666" text-anchor="end" font-weight="normal">dev</text>
+<rect x="90.0" y="78.0" width="75.0" height="18.0" rx="2" fill="#257de0"/>
+<text x="127.5" y="91" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">11</text>
+<rect x="167.0" y="78.0" width="19.0" height="18.0" rx="2" fill="#f47230"/>
+<text x="176.5" y="91" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">3</text>
+<text x="196.0" y="91" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">14 · classe majoritaire 79 %</text>
+<text x="78" y="116" font-size="12" fill="#666666" text-anchor="end" font-weight="normal">test</text>
+<rect x="90.0" y="104.0" width="133.0" height="18.0" rx="2" fill="#e2dfd8"/>
+<text x="231.0" y="117" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">19</text>
+<text x="20" y="160" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">Phase 2 · stance sur le profit (passages)</text>
+<rect x="500.0" y="150.0" width="12.0" height="12.0" rx="2" fill="#257de0"/>
+<text x="518" y="160" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">LEGITIMATE</text>
+<rect x="600.0" y="150.0" width="12.0" height="12.0" rx="2" fill="#f47230"/>
+<text x="618" y="160" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">NA</text>
+<rect x="644.0" y="150.0" width="12.0" height="12.0" rx="2" fill="#e2dfd8"/>
+<text x="662" y="160" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">sans étiquette</text>
+<text x="78" y="190" font-size="12" fill="#666666" text-anchor="end" font-weight="normal">train</text>
+<rect x="90.0" y="178.0" width="299.0" height="18.0" rx="2" fill="#257de0"/>
+<text x="239.5" y="191" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">43</text>
+<rect x="391.0" y="178.0" width="236.0" height="18.0" rx="2" fill="#f47230"/>
+<text x="509.0" y="191" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">34</text>
+<text x="637.0" y="191" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">77 · classe majoritaire 56 %</text>
+<text x="78" y="216" font-size="12" fill="#666666" text-anchor="end" font-weight="normal">dev</text>
+<rect x="90.0" y="204.0" width="124.0" height="18.0" rx="2" fill="#257de0"/>
+<text x="152.0" y="217" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">18</text>
+<rect x="216.0" y="204.0" width="75.0" height="18.0" rx="2" fill="#f47230"/>
+<text x="253.5" y="217" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">11</text>
+<text x="301.0" y="217" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">29 · classe majoritaire 62 %</text>
+<text x="78" y="242" font-size="12" fill="#666666" text-anchor="end" font-weight="normal">test</text>
+<rect x="90.0" y="230.0" width="161.0" height="18.0" rx="2" fill="#e2dfd8"/>
+<text x="259.0" y="243" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">23</text>
+<text x="20" y="286" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">Phase 3 · spans d'acteurs (textes, par nombre de spans annotés)</text>
+<rect x="500.0" y="276.0" width="12.0" height="12.0" rx="2" fill="#257de0"/>
+<text x="518" y="286" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">1 span</text>
+<rect x="572.0" y="276.0" width="12.0" height="12.0" rx="2" fill="#f47230"/>
+<text x="590" y="286" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">2 spans</text>
+<rect x="651.0" y="276.0" width="12.0" height="12.0" rx="2" fill="#00b894"/>
+<text x="669" y="286" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">3 spans ou plus</text>
+<rect x="786.0" y="276.0" width="12.0" height="12.0" rx="2" fill="#e2dfd8"/>
+<text x="804" y="286" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">sans étiquette</text>
+<text x="78" y="316" font-size="12" fill="#666666" text-anchor="end" font-weight="normal">train</text>
+<rect x="90.0" y="304.0" width="124.0" height="18.0" rx="2" fill="#257de0"/>
+<text x="152.0" y="317" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">18</text>
+<rect x="216.0" y="304.0" width="376.0" height="18.0" rx="2" fill="#f47230"/>
+<text x="404.0" y="317" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">54</text>
+<rect x="594.0" y="304.0" width="12.0" height="18.0" rx="2" fill="#00b894"/>
+<text x="616.0" y="317" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">74</text>
+<text x="78" y="342" font-size="12" fill="#666666" text-anchor="end" font-weight="normal">dev</text>
+<rect x="90.0" y="330.0" width="89.0" height="18.0" rx="2" fill="#257de0"/>
+<text x="134.5" y="343" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">13</text>
+<rect x="181.0" y="330.0" width="103.0" height="18.0" rx="2" fill="#f47230"/>
+<text x="232.5" y="343" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">15</text>
+<text x="294.0" y="343" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">28</text>
+<text x="78" y="368" font-size="12" fill="#666666" text-anchor="end" font-weight="normal">test</text>
+<rect x="90.0" y="356.0" width="140.0" height="18.0" rx="2" fill="#e2dfd8"/>
+<text x="238.0" y="369" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">20</text>
+<text x="20" y="398" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">Une case = un passage (phases 1 et 2) ou un texte (phase 3). Le test (19, 23 et 20) n'a pas d'étiquettes publiques.</text>
+</svg>

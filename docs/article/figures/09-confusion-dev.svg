@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="280" viewBox="0 0 880 280" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-label="Matrices de confusion sur le dev. Le programme de départ de la phase 1 prédit toujours CAUSES ; la méthode retenue ne fait qu'une erreur.">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="30" y="26" font-size="13" fill="#191919" text-anchor="start" font-weight="bold">Phase 1 · programme de départ</text>
+<text x="137.0" y="52" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">CAUSES</text>
+<text x="195.0" y="52" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">IS_CAUSED</text>
+<text x="166" y="206" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">prédit →</text>
+<text x="100" y="95.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">CAUSES</text>
+<rect x="109" y="63" width="56" height="56" rx="3" fill="#257de0" fill-opacity="1.00" stroke="#e2dfd8"/>
+<text x="137.0" y="96.0" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold">11</text>
+<rect x="167" y="63" width="56" height="56" rx="3" fill="#f47230" fill-opacity="0.00" stroke="#e2dfd8"/>
+<text x="195.0" y="96.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="bold">0</text>
+<text x="100" y="153.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">IS_CAUSED</text>
+<rect x="109" y="121" width="56" height="56" rx="3" fill="#f47230" fill-opacity="0.36" stroke="#e2dfd8"/>
+<text x="137.0" y="154.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="bold">3</text>
+<rect x="167" y="121" width="56" height="56" rx="3" fill="#257de0" fill-opacity="0.00" stroke="#e2dfd8"/>
+<text x="195.0" y="154.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="bold">0</text>
+<text x="40" y="120" font-size="11" fill="#666666" text-anchor="middle" transform="rotate(-90 40 120)">← réel</text>
+<text x="245" y="26" font-size="13" fill="#191919" text-anchor="start" font-weight="bold">Phase 1 · méthode retenue</text>
+<text x="352.0" y="52" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">CAUSES</text>
+<text x="410.0" y="52" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">IS_CAUSED</text>
+<text x="381" y="206" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">prédit →</text>
+<text x="315" y="95.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">CAUSES</text>
+<rect x="324" y="63" width="56" height="56" rx="3" fill="#257de0" fill-opacity="1.00" stroke="#e2dfd8"/>
+<text x="352.0" y="96.0" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold">10</text>
+<rect x="382" y="63" width="56" height="56" rx="3" fill="#f47230" fill-opacity="0.21" stroke="#e2dfd8"/>
+<text x="410.0" y="96.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="bold">1</text>
+<text x="315" y="153.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">IS_CAUSED</text>
+<rect x="324" y="121" width="56" height="56" rx="3" fill="#f47230" fill-opacity="0.00" stroke="#e2dfd8"/>
+<text x="352.0" y="154.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="bold">0</text>
+<rect x="382" y="121" width="56" height="56" rx="3" fill="#257de0" fill-opacity="0.38" stroke="#e2dfd8"/>
+<text x="410.0" y="154.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="bold">3</text>
+<text x="255" y="120" font-size="11" fill="#666666" text-anchor="middle" transform="rotate(-90 255 120)">← réel</text>
+<text x="460" y="26" font-size="13" fill="#191919" text-anchor="start" font-weight="bold">Phase 2 · programme de départ</text>
+<text x="567.0" y="52" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">LEGIT.</text>
+<text x="625.0" y="52" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">NA</text>
+<text x="596" y="206" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">prédit →</text>
+<text x="530" y="95.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">LEGIT.</text>
+<rect x="539" y="63" width="56" height="56" rx="3" fill="#257de0" fill-opacity="1.00" stroke="#e2dfd8"/>
+<text x="567.0" y="96.0" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold">14</text>
+<rect x="597" y="63" width="56" height="56" rx="3" fill="#f47230" fill-opacity="0.37" stroke="#e2dfd8"/>
+<text x="625.0" y="96.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="bold">4</text>
+<text x="530" y="153.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">NA</text>
+<rect x="539" y="121" width="56" height="56" rx="3" fill="#f47230" fill-opacity="0.37" stroke="#e2dfd8"/>
+<text x="567.0" y="154.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="bold">4</text>
+<rect x="597" y="121" width="56" height="56" rx="3" fill="#257de0" fill-opacity="0.56" stroke="#e2dfd8"/>
+<text x="625.0" y="154.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="bold">7</text>
+<text x="470" y="120" font-size="11" fill="#666666" text-anchor="middle" transform="rotate(-90 470 120)">← réel</text>
+<text x="675" y="26" font-size="13" fill="#191919" text-anchor="start" font-weight="bold">Phase 2 · méthode retenue</text>
+<text x="782.0" y="52" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">LEGIT.</text>
+<text x="840.0" y="52" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">NA</text>
+<text x="811" y="206" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">prédit →</text>
+<text x="745" y="95.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">LEGIT.</text>
+<rect x="754" y="63" width="56" height="56" rx="3" fill="#257de0" fill-opacity="1.00" stroke="#e2dfd8"/>
+<text x="782.0" y="96.0" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold">15</text>
+<rect x="812" y="63" width="56" height="56" rx="3" fill="#f47230" fill-opacity="0.30" stroke="#e2dfd8"/>
+<text x="840.0" y="96.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="bold">3</text>
+<text x="745" y="153.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">NA</text>
+<rect x="754" y="121" width="56" height="56" rx="3" fill="#f47230" fill-opacity="0.18" stroke="#e2dfd8"/>
+<text x="782.0" y="154.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="bold">1</text>
+<rect x="812" y="121" width="56" height="56" rx="3" fill="#257de0" fill-opacity="0.71" stroke="#e2dfd8"/>
+<text x="840.0" y="154.0" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold">10</text>
+<text x="685" y="120" font-size="11" fill="#666666" text-anchor="middle" transform="rotate(-90 685 120)">← réel</text>
+<text x="30" y="262" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">Bleu : bonnes réponses (diagonale). Orange : erreurs. Intensité proportionnelle à l'effectif de la case.</text>
+</svg>

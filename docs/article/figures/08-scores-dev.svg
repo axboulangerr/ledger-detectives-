@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="406" viewBox="0 0 880 406" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-label="Scores sur le jeu de développement, calculés par evaluate_dev.py : programme de départ, variantes et méthode retenue pour chaque phase.">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="20.0" y="14.0" width="12.0" height="12.0" rx="2" fill="#9c9c9c"/>
+<text x="38" y="24" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">programme de départ</text>
+<rect x="183.0" y="14.0" width="12.0" height="12.0" rx="2" fill="#9dc8f7"/>
+<text x="201" y="24" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">variante</text>
+<rect x="269.0" y="14.0" width="12.0" height="12.0" rx="2" fill="#257de0"/>
+<text x="287" y="24" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">méthode retenue</text>
+<text x="20" y="62" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">Phase 1 · macro-F1 (14 passages)</text>
+<text x="388" y="87" font-size="12" fill="#666666" text-anchor="end" font-weight="normal">Programme de départ : TF-IDF mots + bigrammes</text>
+<rect x="400.0" y="75.0" width="176.0" height="16.0" rx="3" fill="#9c9c9c"/>
+<text x="584.0" y="88" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">0,440</text>
+<text x="388" y="111" font-size="12" fill="#191919" text-anchor="end" font-weight="bold">mDeBERTa-v3-XNLI affiné, 4 hypothèses (retenu)</text>
+<rect x="400.0" y="99.0" width="361.9" height="16.0" rx="3" fill="#257de0"/>
+<text x="769.9200000000001" y="112" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">0,905</text>
+<text x="20" y="142" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">Phase 2 · macro-F1 (29 passages)</text>
+<text x="388" y="167" font-size="12" fill="#666666" text-anchor="end" font-weight="normal">Programme de départ : TF-IDF mots + bigrammes, passage seul</text>
+<rect x="400.0" y="155.0" width="282.8" height="16.0" rx="3" fill="#9c9c9c"/>
+<text x="690.8399999999999" y="168" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">0,707</text>
+<text x="388" y="191" font-size="12" fill="#666666" text-anchor="end" font-weight="normal">Variante : mots, passage seul</text>
+<rect x="400.0" y="179.0" width="288.5" height="16.0" rx="3" fill="#9dc8f7"/>
+<text x="696.4615384615385" y="192" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">0,721</text>
+<text x="388" y="215" font-size="12" fill="#191919" text-anchor="end" font-weight="bold">Mots + contexte (retenu)</text>
+<rect x="400.0" y="203.0" width="343.1" height="16.0" rx="3" fill="#257de0"/>
+<text x="751.12" y="216" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">0,858</text>
+<text x="388" y="239" font-size="12" fill="#666666" text-anchor="end" font-weight="normal">Variante : caractères 3-5 + contexte</text>
+<rect x="400.0" y="227.0" width="343.1" height="16.0" rx="3" fill="#9dc8f7"/>
+<text x="751.1372549019609" y="240" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">0,858</text>
+<text x="20" y="270" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">Phase 3 · F1 de span, IoU ≥ 0,5 (28 textes)</text>
+<text x="388" y="295" font-size="12" fill="#666666" text-anchor="end" font-weight="normal">Programme de départ : mots capitalisés</text>
+<rect x="400.0" y="283.0" width="2.0" height="16.0" rx="3" fill="#9c9c9c"/>
+<text x="408.0" y="296" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">0,000</text>
+<text x="388" y="319" font-size="12" fill="#191919" text-anchor="end" font-weight="bold">Candidats + classement, seuil 0,7, 3 spans max (retenu)</text>
+<rect x="400.0" y="307.0" width="90.3" height="16.0" rx="3" fill="#257de0"/>
+<text x="498.32" y="320" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">0,226</text>
+<text x="388" y="343" font-size="12" fill="#666666" text-anchor="end" font-weight="normal">Variante : seuil 0,8, 2 spans max</text>
+<rect x="400.0" y="331.0" width="109.5" height="16.0" rx="3" fill="#9dc8f7"/>
+<text x="517.4736842105264" y="344" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">0,274</text>
+<text x="388" y="367" font-size="12" fill="#666666" text-anchor="end" font-weight="normal">Variante : seuil 0,7, 1 span max</text>
+<rect x="400.0" y="355.0" width="112.7" height="16.0" rx="3" fill="#9dc8f7"/>
+<text x="520.6760563380282" y="368" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">0,282</text>
+<line x1="400.0" y1="58.0" x2="400.0" y2="376.0" stroke="#e2dfd8" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="400" y="392" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0,00</text>
+<line x1="500.0" y1="58.0" x2="500.0" y2="376.0" stroke="#e2dfd8" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="500.0" y="392" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0,25</text>
+<line x1="600.0" y1="58.0" x2="600.0" y2="376.0" stroke="#e2dfd8" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="600.0" y="392" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0,50</text>
+<line x1="700.0" y1="58.0" x2="700.0" y2="376.0" stroke="#e2dfd8" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="700.0" y="392" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">0,75</text>
+<line x1="800.0" y1="58.0" x2="800.0" y2="376.0" stroke="#e2dfd8" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="800" y="392" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">1,00</text>
+</svg>

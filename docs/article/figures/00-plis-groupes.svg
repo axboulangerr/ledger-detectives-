@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="176" viewBox="0 0 520 176" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-label="Découpage aléatoire et découpage groupé par document : le premier laisse fuir la réponse d'un passage vers son voisin du même document.">
+<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d6672"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="0" y="12" font-size="11" fill="#13171d" text-anchor="start" font-weight="bold" font-style="normal">Un document d'archive</text>
+<rect x="0" y="22" width="150" height="38" rx="4" fill="#f2f1ee" stroke="#cfcac0" stroke-width="1"/>
+<text x="8" y="39.0" font-size="11" fill="#13171d" text-anchor="start" font-weight="bold" font-style="normal">passage A</text>
+<text x="8" y="52.0" font-size="10.5" fill="#5d6672" text-anchor="start" font-weight="normal" font-style="normal">étiquette connue</text>
+<rect x="0" y="68" width="150" height="38" rx="4" fill="#f2f1ee" stroke="#cfcac0" stroke-width="1"/>
+<text x="8" y="85.0" font-size="11" fill="#13171d" text-anchor="start" font-weight="bold" font-style="normal">passage B</text>
+<text x="8" y="98.0" font-size="10.5" fill="#5d6672" text-anchor="start" font-weight="normal" font-style="normal">étiquette à prédire</text>
+<text x="0" y="124" font-size="10.5" fill="#5d6672" text-anchor="start" font-weight="normal" font-style="normal">même contexte avant et après,</text>
+<text x="0" y="138" font-size="10.5" fill="#5d6672" text-anchor="start" font-weight="normal" font-style="normal">parfois les mêmes phrases</text>
+<text x="180" y="12" font-size="11" fill="#a8650a" text-anchor="start" font-weight="bold" font-style="normal">Découpage aléatoire</text>
+<rect x="180" y="22" width="158" height="38" rx="4" fill="#f8eedc" stroke="#a8650a" stroke-width="1"/>
+<text x="188" y="39.0" font-size="11" fill="#13171d" text-anchor="start" font-weight="bold" font-style="normal">apprentissage</text>
+<text x="188" y="52.0" font-size="10.5" fill="#5d6672" text-anchor="start" font-weight="normal" font-style="normal">passage A et sa réponse</text>
+<line x1="200" y1="62" x2="200" y2="92" stroke="#a8650a" stroke-width="1.4" marker-end="url(#fl)"/>
+<text x="210" y="81" font-size="10.5" fill="#a8650a" text-anchor="start" font-weight="normal" font-style="italic">la réponse fuit</text>
+<rect x="180" y="96" width="158" height="38" rx="4" fill="#f8eedc" stroke="#a8650a" stroke-width="1"/>
+<text x="188" y="113.0" font-size="11" fill="#13171d" text-anchor="start" font-weight="bold" font-style="normal">test</text>
+<text x="188" y="126.0" font-size="10.5" fill="#5d6672" text-anchor="start" font-weight="normal" font-style="normal">B, presque le même texte</text>
+<rect x="180" y="144" width="158" height="26" rx="4" fill="#fff" stroke="#a8650a" stroke-width="1"/>
+<text x="188" y="161" font-size="12" fill="#a8650a" text-anchor="start" font-weight="bold" font-style="normal">0,866</text>
+<text x="230" y="161" font-size="10.5" fill="#5d6672" text-anchor="start" font-weight="normal" font-style="normal">annoncé, optimiste</text>
+<text x="362" y="12" font-size="11" fill="#0d8176" text-anchor="start" font-weight="bold" font-style="normal">Découpage groupé</text>
+<rect x="362" y="22" width="158" height="38" rx="4" fill="#e3f1ef" stroke="#0d8176" stroke-width="1"/>
+<text x="370" y="39.0" font-size="11" fill="#13171d" text-anchor="start" font-weight="bold" font-style="normal">apprentissage</text>
+<text x="370" y="52.0" font-size="10.5" fill="#5d6672" text-anchor="start" font-weight="normal" font-style="normal">les 50 autres documents</text>
+<line x1="362" y1="79" x2="520" y2="79" stroke="#0d8176" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="396" y="71" width="90" height="16" rx="2" fill="#fff"/>
+<text x="441" y="83" font-size="10.5" fill="#0d8176" text-anchor="middle" font-weight="normal" font-style="italic">rien ne traverse</text>
+<rect x="362" y="96" width="158" height="38" rx="4" fill="#e3f1ef" stroke="#0d8176" stroke-width="1"/>
+<text x="370" y="113.0" font-size="11" fill="#13171d" text-anchor="start" font-weight="bold" font-style="normal">test</text>
+<text x="370" y="126.0" font-size="10.5" fill="#5d6672" text-anchor="start" font-weight="normal" font-style="normal">A et B, du même côté</text>
+<rect x="362" y="144" width="158" height="26" rx="4" fill="#fff" stroke="#0d8176" stroke-width="1"/>
+<text x="370" y="161" font-size="12" fill="#0d8176" text-anchor="start" font-weight="bold" font-style="normal">0,712</text>
+<text x="412" y="161" font-size="10.5" fill="#5d6672" text-anchor="start" font-weight="normal" font-style="normal">réel</text>
+</svg>

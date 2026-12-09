@@ -1,0 +1,23 @@
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1cm} >{\raggedright\arraybackslash}p{8cm} >{\raggedright\arraybackslash}p{6cm}@{}}
+\toprule
+Ligne & Extrait du passage, ou spans annotés et prédits & Explication \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Phase 1}} \\
+\addlinespace[2pt]
+R0019 & Or, cette politique aurait une répercussion grave sur la gestion des banques. En effet, l'industrie bancaire est totalement différente des autres en ce qui concerne la ventilation des profits. Des […] \emph{(gestion risques bancaires $\to$ ventilation profits banques)} & Réel CAUSES, départ CAUSES, retenu IS\_\allowbreak{}CAUSED\_\allowbreak{}BY. Seule erreur de la méthode retenue. La causalité est implicite («~En effet~» relie deux phrases), et le texte ne parle jamais de «~gestion des risques~», l'étiquette de E1. \\
+\addlinespace[4pt]
+R0126 & Si certaines branches sont peu atteintes, d'autres sont en fléchissement marqué, soit parce que les affaires sont moins actives --- c'est le cas pour les opérations de bourse --- soit parce que, […] \emph{(flechissement des operations de bourse $\to$ moindre activite des affaires)} & Réel IS\_\allowbreak{}CAUSED\_\allowbreak{}BY, départ CAUSES, retenu IS\_\allowbreak{}CAUSED\_\allowbreak{}BY. La cause vient après l'effet, introduite par «~parce que~» (de même «~car~» dans R0156). Le TF-IDF ignore le sens du connecteur, le modèle d'inférence textuelle en tient compte. \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Phase 2}} \\
+\addlinespace[2pt]
+R0019 & Or, cette politique aurait une répercussion grave sur la gestion des banques. En effet, l'industrie bancaire est totalement différente des autres en ce qui concerne la ventilation des profits. Des […] & Réel LEGITIMATE, prédit NA. Trois lignes du même document (R0019 à R0021), manquées ensemble : le plaidoyer contre le fisc passe par des termes techniques («~profit réel~», «~prime d'assurance~»), et le contexte commun répète l'erreur. \\
+\addlinespace[4pt]
+R0156 & C'est dire que les efforts de tout le personnel ont augmenté, car nous nous sommes heurtés aux difficultés d'approvisionnement, de transports, d'obtention du combustible que vous connaissez tous & Réel NA, prédit LEGITIMATE. Le passage justifie des difficultés sur un ton défensif, mais les annotateurs l'ont jugé descriptif. \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Phase 3}} \\
+\addlinespace[2pt]
+R0036 & \emph{Annoté :} le désir de relever les prix intérieurs \newline \emph{Prédit :} la dévaluation du dollar opérée par le Gouvernement des Etats-Unis | le désir de relever les prix intérieurs | la suspension de la convertibilité en […] & R0036 à R0039 ont le même texte et annotent chacune un acteur différent ; le modèle donne les mêmes spans aux quatre lignes. \\
+\addlinespace[4pt]
+R0134 & \emph{Annoté :} le public peut, légitimement, même dans les circonstances difficiles, accorder toute sa confiance à ces établissements […] \newline \emph{Prédit :} légitimement | légitimement, même dans les circonstances difficiles | légitimement, même dans les circonstances difficiles, accorder toute sa […] & Le modèle propose «~légitimement~» et ses extensions, l'annotation couvre toute la proposition : l'IoU reste sous 0,5. \\
+\bottomrule
+\end{tabular}

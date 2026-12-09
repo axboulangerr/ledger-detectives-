@@ -1,0 +1,19 @@
+\begin{tabular}{@{}l l r l l@{}}
+\toprule
+Phase & Méthode & Dev & IC 95\,\% & Test (Codabench) \\
+\midrule
+1 & Programme de départ : TF-IDF mots + bigrammes & 0,440 & \todo{[ ; ]} & \todo{à compléter} \\
+1 & mDeBERTa-v3-XNLI affiné, 4 hypothèses (retenu) & 0,905$^\dagger$ & \todo{[ ; ]} & \todo{à compléter} \\
+1 & Qwen3 14B, symétrie + contexte (sans entraînement) & \todo{à compléter} & \todo{[ ; ]} & --- \\
+\addlinespace
+2 & Programme de départ : TF-IDF mots + bigrammes, passage seul & 0,707 & \todo{[ ; ]} & \todo{à compléter} \\
+2 & Variante : mots, passage seul & 0,721 & --- & --- \\
+2 & Mots + contexte (retenu) & 0,858$^\dagger$ & \todo{[ ; ]} & \todo{à compléter} \\
+2 & Variante : caractères 3-5 + contexte & 0,858\todo{*} & --- & --- \\
+\addlinespace
+3 & Programme de départ : mots capitalisés & 0,000 & \todo{[ ; ]} & \todo{à compléter} \\
+3 & Candidats + classement, seuil 0,7, 3 spans max (retenu) & 0,226$^\dagger$ & \todo{[ ; ]} & \todo{à compléter} \\
+3 & Variante : seuil 0,8, 2 spans max & 0,274 & --- & --- \\
+3 & Variante : seuil 0,7, 1 span max & 0,282 & --- & --- \\
+\bottomrule
+\end{tabular}

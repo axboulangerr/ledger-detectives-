@@ -1,0 +1,143 @@
+% Aperçu de toutes les figures et tables de l'article, avec la partie du plan où les placer.
+% Compilation : cd docs/article && latexmk -pdf apercu-figures.tex
+% Les légendes disent ce qu'il faut voir dans chaque figure ; reprenez-les dans l'article.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx,booktabs,array,xcolor,caption}
+\usepackage{hyperref}
+\graphicspath{{figures/}}
+\newcommand{\todo}[1]{\textcolor{red}{#1}}
+\captionsetup{font=small,labelfont=bf}
+
+\begin{document}
+\section*{Aperçu des figures et tables}
+
+\subsection*{2. Les données}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{07-donnees.pdf}
+\caption{Effectifs des trois phases. Les jeux sont minuscules (14 passages de dev en phase~1) et la phase~1 est
+déséquilibrée : 71\,\% de CAUSES en train, 79\,\% en dev. Le test n'a pas d'étiquettes publiques.}
+\label{fig:donnees}
+\end{figure}
+
+\begin{table}[h]\centering\small
+\input{tables/tab-donnees}
+\caption{Données par phase. Les « contextes distincts » montrent que plusieurs lignes viennent du même document :
+deux passages d'un même document ne sont pas indépendants.}
+\label{tab:donnees}
+\end{table}
+
+Exemple de texte brut (bruit d'OCR : « -Pt » pour « et ») :
+\input{tables/ex-ocr}
+
+\subsection*{3. Méthode}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{00-plis-groupes.pdf}
+\caption{Validation croisée groupée par document : sans ce regroupement, les scores de la phase~1 étaient gonflés
+de 5 à 15 points.}\label{fig:plis}
+\end{figure}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{01-nli-quatre-hypotheses.pdf}
+\caption{Phase 1, méthode retenue : la direction causale devient quatre énoncés à juger par un modèle d'inférence
+textuelle (mDeBERTa-v3-XNLI), affiné sur les données.}\label{fig:nli}
+\end{figure}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{02-symetrie.pdf}
+\caption{Phase 1, piste LLM : poser la question dans les deux sens annule le biais de position du modèle.}
+\label{fig:symetrie}
+\end{figure}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{03-mots-vs-ngrammes.pdf}
+\caption{Phase 2 : les suites de caractères résistent aux césures et aux fautes d'OCR, les mots entiers non.}
+\label{fig:ngrammes}
+\end{figure}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{04-goulot-phase3.pdf}
+\caption{Phase 3 : les candidats contiennent 93\,\% des spans annotés du dev, c'est le classement qui les perd.}
+\label{fig:goulot}
+\end{figure}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{05-relocalisation.pdf}
+\caption{Phase 3, piste LLM : le modèle cite des fragments, le code retrouve leurs positions.}
+\label{fig:relocalisation}
+\end{figure}
+
+\subsection*{4. Expériences et résultats}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{08-scores-dev.pdf}
+\caption{Scores sur le jeu de développement (\texttt{evaluate\_dev.py}). Les trois méthodes retenues battent nettement
+le programme de départ. En phase~3, deux réglages font mieux que le réglage retenu sur ce dev de 28 textes, alors
+que la validation croisée les classait derrière : sur si peu de données, l'ordre entre variantes voisines n'est pas
+fiable.}
+\label{fig:scores-dev}
+\end{figure}
+
+\begin{table}[h]\centering\small
+\input{tables/tab-scores-dev}
+\caption{Scores dev et test. Le score test vient du classement Codabench.}\label{tab:scores}
+\end{table}
+
+\begin{table}[h]\centering\small
+\input{tables/tab-phase3-detail}
+\caption{Phase 3 : précision et rappel. Le F1 exact exige des bornes identiques au caractère près.}
+\label{tab:phase3}
+\end{table}
+
+\noindent Les tableaux de validation croisée (phases 1 à 3) sont à reprendre de \texttt{docs/rapport-methodes.html}.
+
+\subsection*{5. Analyse des erreurs}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{09-confusion-dev.pdf}
+\caption{Matrices de confusion sur le dev. En phase~1, le programme de départ prédit CAUSES partout (macro-F1 0,44
+malgré 79\,\% d'exactitude) ; la méthode retenue ne fait qu'une erreur. En phase~2, LEGITIMATE est la classe la plus
+difficile : 3 passages sur 18 sont manqués, et ils viennent du même document.}
+\label{fig:confusion}
+\end{figure}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{10-erreurs-phase3.pdf}
+\caption{Phase 3 sur le dev. (A) Deux spans prédits sur trois ne touchent aucun span annoté : l'erreur dominante est
+de choisir le mauvais acteur, pas de mal placer les bornes. (B) Quand un texte est partagé par plusieurs lignes, le
+modèle rend les mêmes spans pour toutes, et le rappel chute de 0,53 à 0,21.}
+\label{fig:erreurs-phase3}
+\end{figure}
+
+\begin{table}[h]\centering\scriptsize
+\input{tables/tab-erreurs-phase1}
+\caption{Phase 1 : exemples du dev commentés (réel / programme de départ / méthode retenue).}\label{tab:err1}
+\end{table}
+
+\begin{table}[h]\centering\scriptsize
+\input{tables/tab-erreurs-phase2}
+\caption{Phase 2 : erreurs du dev commentées.}\label{tab:err2}
+\end{table}
+
+\begin{table}[h]\centering\scriptsize
+\input{tables/tab-erreurs-phase3}
+\caption{Phase 3 : erreurs du dev commentées.}\label{tab:err3}
+\end{table}
+
+\subsection*{6. Limites et 7. Conclusion}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{06-deux-familles.pdf}
+\caption{Le LLM local gagne quand la réponse est dans le texte (phase~1), le modèle entraîné quand elle est dans
+la convention d'annotation (phases~2 et~3).}\label{fig:familles}
+\end{figure}
+
+\nocite{*}
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,11 @@
+# sorties qui contiennent les étiquettes du dev
+resultats/
+
+# fichiers de build LaTeX
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
